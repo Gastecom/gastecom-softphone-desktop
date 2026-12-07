@@ -232,6 +232,13 @@ void AccountManager::registerNewAccount(const QString &username,
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	if (!mAccountManagerServicesModel) {
 		auto core = CoreModel::getInstance()->getCore();
+		// Gastecom (07/12/2026): sin [account_creator] url el SDK revienta al crear el servicio
+		// (std::string con NULL). Ver AccountDeviceList::setSelf. Este softphone no da de alta
+		// cuentas en linphone.org: sin servidor, no se hace nada.
+		if (core->getAccountCreatorUrl().empty()) {
+			lWarning() << log().arg("Sin servidor de cuentas configurado: operacion ignorada");
+			return;
+		}
 		auto ams = core->createAccountManagerServices();
 		mAccountManagerServicesModel = Utils::makeQObject_ptr<AccountManagerServicesModel>(ams);
 	}
@@ -367,6 +374,13 @@ void AccountManager::linkNewAccountUsingCode(const QString &code,
 	auto sipIdentityAddress = ToolModel::interpretUrl(sipAddress);
 	if (!mAccountManagerServicesModel) {
 		auto core = CoreModel::getInstance()->getCore();
+		// Gastecom (07/12/2026): sin [account_creator] url el SDK revienta al crear el servicio
+		// (std::string con NULL). Ver AccountDeviceList::setSelf. Este softphone no da de alta
+		// cuentas en linphone.org: sin servidor, no se hace nada.
+		if (core->getAccountCreatorUrl().empty()) {
+			lWarning() << log().arg("Sin servidor de cuentas configurado: operacion ignorada");
+			return;
+		}
 		auto ams = core->createAccountManagerServices();
 		mAccountManagerServicesModel = Utils::makeQObject_ptr<AccountManagerServicesModel>(ams);
 	}

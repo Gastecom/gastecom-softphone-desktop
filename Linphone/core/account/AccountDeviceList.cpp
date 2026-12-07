@@ -128,6 +128,17 @@ void AccountDeviceList::setSelf(QSharedPointer<AccountDeviceList> me) {
 	mCoreModelConnection = SafeConnection<AccountDeviceList, CoreModel>::create(me, CoreModel::getInstance());
 	mCoreModelConnection->invokeToModel([=] {
 		auto core = CoreModel::getInstance()->getCore();
+		// Gastecom (07/12/2026): sin servidor de cuentas de Linphone ([account_creator] url, que
+		// solo ponen las plantillas de cuentas de sip.linphone.org) createAccountManagerServices()
+		// revienta dentro del SDK: construye un std::string con el NULL que devuelve
+		// linphone_core_get_account_creator_url(). Pasaba al abrir "Mi cuenta" con una cuenta del
+		// SBC: la app se cerraba sola (APPCRASH en ucrtbase.dll, strlen). Sin servidor no hay
+		// lista de dispositivos que pedir; sin la conexion, refreshDevices() y deleteDevice() ya
+		// no hacen nada.
+		if (core->getAccountCreatorUrl().empty()) {
+			lInfo() << log().arg("Sin servidor de cuentas: no se piden los dispositivos de la cuenta");
+			return;
+		}
 		auto ams = core->createAccountManagerServices();
 		auto amsModel = Utils::makeQObject_ptr<AccountManagerServicesModel>(ams);
 		mCoreModelConnection->invokeToCore([this, amsModel, me]() {

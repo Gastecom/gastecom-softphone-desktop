@@ -308,7 +308,9 @@ App::App(int &argc, char *argv[])
 
 	// If not OpenGL, createRender is never call.
 	QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
+#ifndef Q_OS_MACOS // En macOS el Dock usa el .icns del bundle; setWindowIcon lo sustituiría por el SVG cuadrado.
 	setWindowIcon(QIcon(Constants::WindowIconPath));
+#endif
 	initFonts();
 	//-------------------
 	mOIDCRefreshTimer.setInterval(1000);
@@ -1264,7 +1266,12 @@ void App::sendCommand(bool firstStart) {
 				sendMessage("show", -1);
 			}
 		} else if (arguments.size() > 0) { // Execute
-			lDebug() << log().arg("Executing ") << arguments;
+			// Gastecom: igual que en "Sending" (arriba), sin el token de /config/ en el log.
+			// Este camino (primera instancia con --fetch-config) lo dejaba en claro.
+			QStringList argumentsForLog;
+			for (const auto &a : arguments)
+				argumentsForLog << Utils::redactProvisioningToken(a);
+			lDebug() << log().arg("Executing ") << argumentsForLog;
 			for (auto i : arguments) {
 				QString command(i);
 				receivedMessage(0, i.toLocal8Bit());
@@ -1829,7 +1836,7 @@ QString App::getShortApplicationVersion() {
 #ifdef LINPHONEAPP_SHORT_VERSION
 	return QStringLiteral(LINPHONEAPP_SHORT_VERSION);
 #else
-	return tr('unknown');
+	return tr("unknown");
 #endif
 }
 
@@ -1837,7 +1844,7 @@ QString App::getGitBranchName() {
 #ifdef GIT_BRANCH_NAME
 	return QStringLiteral(GIT_BRANCH_NAME);
 #else
-	return tr('unknown');
+	return tr("unknown");
 #endif
 }
 
@@ -1845,7 +1852,7 @@ QString App::getSdkVersion() {
 #ifdef LINPHONESDK_VERSION
 	return QStringLiteral(LINPHONESDK_VERSION);
 #else
-	return tr('unknown');
+	return tr("unknown");
 #endif
 }
 

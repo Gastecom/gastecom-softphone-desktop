@@ -31,6 +31,8 @@
 #cmakedefine COPYRIGHT_RANGE_DATE "${COPYRIGHT_RANGE_DATE}"
 #cmakedefine ENABLE_UPDATE_CHECK 1
 #cmakedefine EXECUTABLE_NAME "${EXECUTABLE_NAME}"
+// Gastecom (07/12/2026): SBC de la app (sbcsoftphone.gastecom.es, o sbcpruebas en la variante PRUEBAS).
+#cmakedefine GASTECOM_SBC_HOST "${GASTECOM_SBC_HOST}"
 #cmakedefine MSPLUGINS_DIR "${MSPLUGINS_DIR}"
 #cmakedefine ENABLE_APP_WEBVIEW "${ENABLE_APP_WEBVIEW}"
 #cmakedefine ENABLE_SCREENSHARING "${ENABLE_SCREENSHARING}"

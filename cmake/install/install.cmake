@@ -61,7 +61,20 @@ install(TARGETS ${TARGET_NAME}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
-install(FILES "${CMAKE_SOURCE_DIR}/Linphone/data/config/linphonerc-factory" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/${EXECUTABLE_NAME}")
+# Gastecom (07/12/2026): en la variante PRUEBAS el factory se instala apuntando al SBC de pruebas
+# (mismo fichero, cambiando sbcsoftphone.gastecom.es por GASTECOM_SBC_HOST). La app normal instala el
+# fichero tal cual.
+if(GASTECOM_PRUEBAS)
+	file(READ "${CMAKE_SOURCE_DIR}/Linphone/data/config/linphonerc-factory" GASTECOM_FACTORY)
+	string(REPLACE "sbcsoftphone.gastecom.es" "${GASTECOM_SBC_HOST}" GASTECOM_FACTORY "${GASTECOM_FACTORY}")
+	# Izan (07/12/2026): en la BETA, sin "Cuenta SIP de terceros" en la pantalla de conexion -"Registrarse"
+	# ya lo quita el factory comun-. Solo queda el aprovisionamiento remoto.
+	string(REPLACE "[ui]\n" "[ui]\nassistant_hide_third_party_account=1\n" GASTECOM_FACTORY "${GASTECOM_FACTORY}")
+	file(WRITE "${CMAKE_BINARY_DIR}/gastecom-pruebas/linphonerc-factory" "${GASTECOM_FACTORY}")
+	install(FILES "${CMAKE_BINARY_DIR}/gastecom-pruebas/linphonerc-factory" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/${EXECUTABLE_NAME}")
+else()
+	install(FILES "${CMAKE_SOURCE_DIR}/Linphone/data/config/linphonerc-factory" DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/${EXECUTABLE_NAME}")
+endif()
 
 set(LINPHONE_QML_DIR "${CMAKE_SOURCE_DIR}/Linphone/view")
 set(QT_PATH "${Qt6Core_DIR}/../../..")

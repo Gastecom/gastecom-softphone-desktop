@@ -62,6 +62,10 @@ WriteRegStr HKCR "sips-@EXECUTABLE_NAME@" "URL Protocol" ""
 WriteRegStr HKCR "@EXECUTABLE_NAME@-sips" "" "URL:@EXECUTABLE_NAME@-sips Protocol"
 WriteRegStr HKCR "@EXECUTABLE_NAME@-sips" "URL Protocol" ""
 
+; Gastecom (07/12/2026): la app BETA -variante GASTECOM_PRUEBAS, contra el SBC de pruebas- NO se
+; queda con tel: ni callto:. Se instala a la vez que la de produccion y, si los registrara, el
+; click to call de Outlook o del navegador abriria la BETA. Solo los registra la app normal.
+!if "@GASTECOM_PRUEBAS@" != "ON"
 WriteRegStr HKCR "tel" "" "URL:tel Protocol"
 WriteRegStr HKCR "tel" "URL Protocol" ""
 ; Gastecom (2026-08-20): mismo bug y mismo arreglo que "-config" arriba -
@@ -76,6 +80,7 @@ WriteRegStr HKCR "tel\Shell\Open\Command" "" "$\"$INSTDIR\bin\@EXECUTABLE_NAME@.
 WriteRegStr HKCR "callto" "" "URL:callto Protocol"
 WriteRegStr HKCR "callto" "URL Protocol" ""
 WriteRegStr HKCR "callto\Shell\Open\Command" "" "$\"$INSTDIR\bin\@EXECUTABLE_NAME@.exe$\" $\"%1$\""
+!endif
 
 
 # Application protocol handlers

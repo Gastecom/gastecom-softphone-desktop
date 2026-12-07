@@ -51,8 +51,13 @@ REM  nasm y yasm viven en una ruta SIN ESPACIOS a proposito. El makefile de
 REM  openh264 expande $ASM sin comillas dentro de la receta, y con una ruta
 REM  como "C:\Program Files\..." el shell la parte por el espacio y falla con
 REM  "C:/Program: No such file or directory". Costo un ciclo entero en el CI.
-set "GAS_TOOLS=C:\Users\izanr\devtools\bin"
-set "GAS_PY_SCRIPTS=C:\Users\izanr\AppData\Roaming\Python\Python314\Scripts"
+REM  07/12/2026: rutas a partir de USERPROFILE y no del usuario izanr fijo, para
+REM  poder compilar tambien en IZAN-RACK con el usuario izan. Los pip --user de
+REM  cmake, ninja y meson caen en la carpeta de la version de Python que haya:
+REM  se usa la 3.14 si esta y si no la 3.13.
+set "GAS_TOOLS=%USERPROFILE%\devtools\bin"
+set "GAS_PY_SCRIPTS=%APPDATA%\Python\Python314\Scripts"
+if not exist "%GAS_PY_SCRIPTS%\meson.exe" set "GAS_PY_SCRIPTS=%APPDATA%\Python\Python313\Scripts"
 
 REM  ORDEN DEL PATH - es la parte delicada. Dos necesidades opuestas:
 REM
@@ -108,6 +113,10 @@ REM  2026-08-20) vive en mingw64\bin, no en usr\bin. Solo hace falta para
 REM  empaquetar (ENABLE_APP_PACKAGING=ON), pero anadirlo siempre no rompe nada
 REM  de lo demas.
 set "PATH=C:\msys64\mingw64\bin;%PATH%"
+REM  07/12/2026: si NSIS y doxygen estan instalados con su instalador normal
+REM  -winget-, se anaden tambien. Solo si existen, para no pisar nada.
+if exist "C:\Program Files (x86)\NSIS\makensis.exe" set "PATH=C:\Program Files (x86)\NSIS;%PATH%"
+if exist "C:\Program Files\doxygen\bin\doxygen.exe" set "PATH=C:\Program Files\doxygen\bin;%PATH%"
 set "PATH=%GAS_TOOLS%;%GAS_PY_SCRIPTS%;%PATH%"
 
 REM CMake, Ninja, doxygen y Python/meson portatiles, instalados el 2026-08-19
@@ -116,7 +125,7 @@ REM de python.org estaban bloqueados en esa red -Fortiguard SDNS-, asi que se
 REM bajaron como zip/exe sueltos de GitHub). Se anaden SOLO si la carpeta
 REM existe, para no pisar una instalacion normal en otra maquina que ya los
 REM tenga por el camino de siempre.
-set "GAS_PORTABLE=C:\Users\izanr\softphone-pruebas\_herramientas"
+set "GAS_PORTABLE=%USERPROFILE%\softphone-pruebas\_herramientas"
 if exist "%GAS_PORTABLE%\cmake\cmake-4.0.2-windows-x86_64\bin" set "PATH=%GAS_PORTABLE%\cmake\cmake-4.0.2-windows-x86_64\bin;%PATH%"
 if exist "%GAS_PORTABLE%\ninja" set "PATH=%GAS_PORTABLE%\ninja;%PATH%"
 if exist "%GAS_PORTABLE%\doxygen" set "PATH=%GAS_PORTABLE%\doxygen;%PATH%"
@@ -147,6 +156,7 @@ call :mostrar nasm
 call :mostrar yasm
 call :mostrar perl
 call :mostrar doxygen
+call :mostrar makensis
 echo.
 echo Entorno listo.
 goto :eof

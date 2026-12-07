@@ -71,8 +71,20 @@ endif()
 
 set(CMAKE_INSTALL_PREFIX "${APPLICATION_OUTPUT_DIR}")
 
-set(LINPHONEAPP_APPLICATION_NAME "Gastecom Softphone" CACHE STRING "Application name" )
-set(LINPHONEAPP_EXECUTABLE_NAME "gastecom-softphone" CACHE STRING "Executable name" )
+# Gastecom (07/12/2026, Izan): variante PRUEBAS, que se instala como "Gastecom Softphone BETA" -nombre
+# elegido por Izan-. Es una app INDEPENDIENTE de la normal que habla con el
+# SBC de pruebas (sbcpruebas.gastecom.es, NUC3). Se compila con -DGASTECOM_PRUEBAS=ON en un directorio
+# de compilacion propio. Cambian el nombre y el ejecutable: con ellos cambian tambien la carpeta de
+# datos (%APPDATA%), la instancia unica (SingleApplication) y la entrada del instalador, asi que las dos
+# apps se instalan y funcionan a la vez sin pisarse. Sin la opcion, todo queda exactamente como antes.
+option(GASTECOM_PRUEBAS "Variante PRUEBAS contra sbcpruebas.gastecom.es" OFF)
+if(GASTECOM_PRUEBAS)
+	set(LINPHONEAPP_APPLICATION_NAME "Gastecom Softphone BETA" CACHE STRING "Application name" )
+	set(LINPHONEAPP_EXECUTABLE_NAME "gastecom-softphone-beta" CACHE STRING "Executable name" )
+else()
+	set(LINPHONEAPP_APPLICATION_NAME "Gastecom Softphone" CACHE STRING "Application name" )
+	set(LINPHONEAPP_EXECUTABLE_NAME "gastecom-softphone" CACHE STRING "Executable name" )
+endif()
 
 # Include application_info.cmake here as the LINPHONEAPP_APPLICATION_NAME variable must be known as it is set to the APPLICATION_NAME variable.
 include(Linphone/application_info.cmake)

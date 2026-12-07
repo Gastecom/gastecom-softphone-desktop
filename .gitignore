@@ -13,6 +13,8 @@ OUTPUT
 Makefile
 CMakeLists.txt.user
 build*
+# Gastecom 07/12/2026: carpeta de compilacion de la app BETA -corta a proposito, ver configurar.bat-
+beta/
 build-*-Debug
 build-*-Default
 prepare.conf.user

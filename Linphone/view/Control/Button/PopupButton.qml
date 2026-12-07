@@ -56,7 +56,11 @@ Button {
         return _getNextItem(popup.contentItem instanceof FocusScope ? popup.contentItem.children[0] : popup.contentItem, index);
     }
 
-    function _getPreviousItem(content, index) {
+    // Gastecom (2026-11-11): "wrapped" corta la vuelta. Si hay hijos enfocables pero
+    // ninguno VISIBLE, la funcion se llamaba a si misma sin fin: "RangeError: Maximum
+    // call stack size exceeded" al abrir "Mas opciones" en llamada, y despues la app
+    // se cerraba con un fallo de memoria dentro de QtQml.
+    function _getPreviousItem(content, index, wrapped) {
         if (!content.visible) return null
         if (content.visibleChildren.length == 0 || !hasFocusableChild(content))
             return null;
@@ -66,10 +70,10 @@ Button {
                 return content.children[index];
             --index;
         }
-        return _getPreviousItem(content, content.visibleChildren.length);
+        return wrapped ? null : _getPreviousItem(content, content.visibleChildren.length, true);
     }
 
-    function _getNextItem(content, index) {
+    function _getNextItem(content, index, wrapped) {
         if (content.visibleChildren.length == 0 || !hasFocusableChild(content))
             return null;
         ++index;
@@ -78,7 +82,7 @@ Button {
                 return content.children[index];
             ++index;
         }
-        return _getNextItem(content, -1);
+        return wrapped ? null : _getNextItem(content, -1, true);
     }
 
     Keys.onPressed: event => {

@@ -26,7 +26,10 @@ REM     -DDOXYGEN_EXECUTABLE y compania no los lee nadie.
 REM   - NASM_PROGRAM a secas: openh264 lo busca por su cuenta, con otro nombre.
 REM   - ENABLE_CRASH_HANDLER=OFF: si no, crashpad exige las depot-tools de
 REM     Chromium.
-REM   - LINPHONEAPP_VERSION: si no, git describe aborta.
+REM   - LINPHONEAPP_VERSION: si no, git describe aborta. Es la version que el PC manda
+REM     en su User-Agent y que ve el Monitor del portal: SUBIRLA en cada entrega
+REM     (2026-10-29: estaba fija en 6.1.0; misma numeracion que Android/iOS). Solo
+REM     X.Y.Z: el instalador compara versiones y no admite sufijos.
 REM   - ENABLE_UPDATE_CHECK=OFF: politica de Gastecom, nunca ON. Consulta
 REM     download.linphone.org al arrancar y ofrece descargar el Linphone
 REM     original encima del nuestro.
@@ -48,6 +51,25 @@ if /I not "%GAS_PACKAGE%"=="ON" if /I not "%GAS_PACKAGE%"=="OFF" (
   exit /b 1
 )
 
+REM  3er argumento opcional PRUEBAS - 07/12/2026, pedido por Izan: compila la
+REM  app INDEPENDIENTE "Gastecom Softphone BETA", que va al SBC de pruebas
+REM  sbcpruebas.gastecom.es. Usa su propia carpeta beta para no
+REM  mezclarse con la compilacion de la app normal. Ejemplo:
+REM    configurar.bat OFF ON PRUEBAS
+set "GAS_VARIANTE=%~3"
+set "GAS_BUILD=build"
+set "GAS_PRUEBAS=OFF"
+REM  La carpeta se llama "beta" y no "build-pruebas" a proposito: con "build-pruebas" la ruta que ve
+REM  cl.exe al compilar openh264 llega a 263 caracteres y pasa el limite de 260 de Windows - MSYS
+REM  resuelve la union gsp a la ruta real, que es larga. Fallo C1083 en AdaptiveQuantization.cpp,
+REM  07/12/2026. No alargar el nombre de esta carpeta.
+if /I "%GAS_VARIANTE%"=="PRUEBAS" set "GAS_BUILD=beta"
+if /I "%GAS_VARIANTE%"=="PRUEBAS" set "GAS_PRUEBAS=ON"
+if not "%GAS_VARIANTE%"=="" if /I not "%GAS_VARIANTE%"=="PRUEBAS" (
+  echo ERROR: tercer argumento no valido "%GAS_VARIANTE%". Usa PRUEBAS o nada.
+  exit /b 1
+)
+
 call "%~dp0entorno-compilacion.bat"
 if errorlevel 1 exit /b 1
 
@@ -62,7 +84,9 @@ REM  D:\a\gastecom-softphone-pc, sin espacios.
 REM
 REM  mklink /J no necesita permisos de administrador. Apunta al mismo directorio
 REM  fisico, asi que lo que se compila es el arbol de siempre.
-set "GAS_SRC=C:\Users\izanr\gsp"
+REM  07/12/2026: a partir de USERPROFILE, que en los equipos de Gastecom no
+REM  lleva espacios. Antes estaba fijo a C:\Users\izanr.
+set "GAS_SRC=%USERPROFILE%\gsp"
 if not exist "%GAS_SRC%\CMakeLists.txt" (
   mklink /J "%GAS_SRC%" "%~dp0upstream" >nul
   if errorlevel 1 (
@@ -72,19 +96,23 @@ if not exist "%GAS_SRC%\CMakeLists.txt" (
 )
 cd /d "%GAS_SRC%"
 
-set "GAS_TOOLS=C:\Users\izanr\devtools\bin"
-set "GAS_PY=C:\Users\izanr\AppData\Roaming\Python\Python314\Scripts"
+set "GAS_TOOLS=%USERPROFILE%\devtools\bin"
+set "GAS_PY=%APPDATA%\Python\Python314\Scripts"
+if not exist "%GAS_PY%\meson.exe" set "GAS_PY=%APPDATA%\Python\Python313\Scripts"
+REM  Qt: C:\Qt en el equipo original, o USERPROFILE\Qt si se instalo sin admin con aqtinstall.
+set "GAS_QT=C:\Qt\6.8.3\msvc2022_64"
+if not exist "%GAS_QT%\bin\windeployqt.exe" set "GAS_QT=%USERPROFILE%\Qt\6.8.3\msvc2022_64"
 
 REM  Respaldo a herramientas portatiles: si no esta la ruta de siempre del
 REM  equipo original -pip global, doxygen y 7-Zip instalados con su
 REM  instalador normal-, se usa lo que se monto sin admin el 2026-08-19 en el
 REM  equipo de pruebas 192.168.111.199. Con "if not exist" a secas, sin
 REM  bloque de parentesis: mismo motivo que en entorno-compilacion.bat.
-if not exist "%GAS_PY%\meson.exe" set "GAS_PY=C:\Users\izanr\softphone-pruebas\_herramientas\python\Scripts"
+if not exist "%GAS_PY%\meson.exe" set "GAS_PY=%USERPROFILE%\softphone-pruebas\_herramientas\python\Scripts"
 set "GAS_DOXYGEN=C:\Program Files\doxygen\bin\doxygen.exe"
-if not exist "%GAS_DOXYGEN%" set "GAS_DOXYGEN=C:\Users\izanr\softphone-pruebas\_herramientas\doxygen\doxygen.exe"
+if not exist "%GAS_DOXYGEN%" set "GAS_DOXYGEN=%USERPROFILE%\softphone-pruebas\_herramientas\doxygen\doxygen.exe"
 set "GAS_7Z=C:\Program Files\7-Zip\7z.exe"
-if not exist "%GAS_7Z%" set "GAS_7Z=C:\Users\izanr\devtools\7zip\7z.exe"
+if not exist "%GAS_7Z%" set "GAS_7Z=%USERPROFILE%\devtools\7zip\7z.exe"
 
 REM  ================== VPX DESACTIVADO POR DEFECTO EN LOCAL ==================
 REM
@@ -122,7 +150,10 @@ REM  equipo el empaquetado sale sin firmar y sin fallar (el install.cmake del
 REM  SDK lo detecta solo si encuentra linphone.pfx + passphrase.txt en
 REM  LINPHONE_WINDOWS_SIGNING_DIR). Backup pendiente: por ahora solo vive
 REM  aqui, mismo riesgo que se avisa para el keystore de Android.
-set "GAS_SIGNING_DIR=C:\Users\izanr\Documents\ClaudeAI\Gastecom\secretos\Certificado firma PC Softphone"
+REM  07/12/2026: ruta relativa a esta carpeta -Desktop esta en
+REM  Gastecom\proyectos\Softphone Gastecom\Desktop- en vez de fija a izanr.
+set "GAS_SIGNING_DIR=%~dp0..\..\..\secretos\Certificado firma PC Softphone"
+for %%i in ("%GAS_SIGNING_DIR%") do set "GAS_SIGNING_DIR=%%~fi"
 set "GAS_SIGNING_FLAG="
 REM  La ruta lleva espacios ("Certificado firma PC Softphone"): sin comillas
 REM  ALREDEDOR DEL VALOR (no solo de la ruta original), cmd corta el flag en
@@ -146,10 +177,11 @@ if errorlevel 1 (
   exit /b 1
 )
 
-cmake -S . -B build -G Ninja ^
+cmake -S . -B %GAS_BUILD% -G Ninja ^
   -DCMAKE_BUILD_TYPE=Release ^
   -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl -DCMAKE_RC_COMPILER=rc ^
-  -DCMAKE_PREFIX_PATH=C:/Qt/6.8.3/msvc2022_64 ^
+  -DCMAKE_PREFIX_PATH="%GAS_QT:\=/%" ^
+  -DGASTECOM_PRUEBAS=%GAS_PRUEBAS% ^
   -DLINPHONESDK_PLATFORM=Desktop ^
   -DLINPHONESDK_DOXYGEN_PROGRAM="%GAS_DOXYGEN:\=/%" ^
   -DLINPHONESDK_NASM_PROGRAM="%GAS_TOOLS:\=/%/nasm.exe" ^
@@ -160,7 +192,7 @@ cmake -S . -B build -G Ninja ^
   -D7Z_PROGRAM="%GAS_7Z:\=/%" ^
   -DNASM_PROGRAM="%GAS_TOOLS:\=/%/nasm.exe" ^
   -DENABLE_CRASH_HANDLER=OFF ^
-  -DLINPHONEAPP_VERSION=6.1.0 ^
+  -DLINPHONEAPP_VERSION=6.1.7 ^
   -DENABLE_UPDATE_CHECK=OFF ^
   -DENABLE_VPX=%GAS_VPX% ^
   -DENABLE_APP_PACKAGING=%GAS_PACKAGE% ^
@@ -173,4 +205,5 @@ if errorlevel 1 (
 )
 echo.
 echo === CONFIGURE CORRECTO ===
-echo Para compilar:  compilar.bat
+echo Carpeta: %GAS_SRC%\%GAS_BUILD%  -  variante PRUEBAS: %GAS_PRUEBAS%
+echo Para compilar:  compilar.bat 3 %GAS_VARIANTE%

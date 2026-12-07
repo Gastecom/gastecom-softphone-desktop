@@ -190,6 +190,7 @@ list(APPEND _LINPHONEAPP_QML_FILES
 	view/Page/Main/Record/RecordPage.qml
 	view/Page/Main/Start/WelcomePage.qml
 	view/Page/Main/Team/TeamPage.qml
+	view/Page/Main/Dialpad/DialpadPage.qml
 
 	view/Page/Window/AbstractWindow.qml
 	view/Page/Window/Call/CallsWindow.qml

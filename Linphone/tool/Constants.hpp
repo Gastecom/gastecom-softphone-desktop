@@ -65,14 +65,19 @@ public:
 	static constexpr char DefaultContactParametersOnRemove[] = "message-expires=0";
 	static constexpr int DefaultExpires = 600;
 	static constexpr int DefaultPublishExpires = 120;
-	static constexpr char DownloadUrl[] = "https://www.linphone.org/technical-corner/linphone";
+	// Gastecom (07/12/2026, Izan): los enlaces que la app abre en el navegador van a gastecom.es, no a
+	// linphone.org. Mismas URL que Android (res/values/strings.xml, website_*_url). Las URL tecnicas
+	// de mas abajo -servidores de Linphone- no son enlaces que se abran al usuario y no se tocan.
+	static constexpr char DownloadUrl[] = "https://gastecom.es";
 	static constexpr char VersionCheckReleaseUrl[] = "https://download.linphone.org/releases";
 	static constexpr char VersionCheckNightlyUrl[] = "https://download.linphone.org/snapshots";
-	static constexpr char PasswordRecoveryUrl[] = "https://subscribe.linphone.org/recovery/email";
-	static constexpr char CguUrl[] = "https://www.linphone.org/en/terms-of-use/";
-	static constexpr char PrivatePolicyUrl[] = "https://www.linphone.org/en/privacy-policy/";
-	static constexpr char ContactUrl[] = "https://www.linphone.org/contact";
-	static constexpr char TranslationUrl[] = "https://weblate.linphone.org/projects/linphone-desktop/";
+	static constexpr char PasswordRecoveryUrl[] = "https://gastecom.es";
+	static constexpr char CguUrl[] = "https://gastecom.es/aviso-legal/";
+	// Gastecom (07/12/2026, Izan): "Acerca de" y Ayuda abrian la politica de privacidad de Linphone.
+	// Misma URL que Android (website_privacy_policy_url) e iOS.
+	static constexpr char PrivatePolicyUrl[] = "https://gastecom.es/politica-de-privacidad-softphone/";
+	static constexpr char ContactUrl[] = "https://gastecom.es";
+	static constexpr char TranslationUrl[] = "https://gastecom.es";
 
 	static constexpr int MaxMosaicParticipants =
 	    6; // From 7, the mosaic quality will be limited to avoid useless computations

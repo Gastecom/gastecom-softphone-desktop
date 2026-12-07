@@ -204,6 +204,15 @@ Item {
                         "label": "Equipo",
                         "accessibilityLabel": "Abrir pestaña Equipo",
                         "visible": TeamCpp.available
+                    },
+                    {
+                        // Gastecom (2026-11-11): pestana "Teclado" fija, igual que en
+                        // iOS y Android. Ver DialpadPage.qml.
+                        "icon": AppIcons.dialer,
+                        "selectedIcon": AppIcons.dialer,
+                        "label": "Teclado",
+                        "accessibilityLabel": "Abrir pestaña Teclado",
+                        "visible": true
                     }
                 ]
                 onCurrentIndexChanged: {
@@ -792,6 +801,18 @@ Item {
                             }
                             onLoaded: {
                                 if(focusPageOnNextLoad) item.forceActiveFocus(Qt.TabFocusReason)
+                                focusPageOnNextLoad = false
+                            }
+                        }
+
+                        // Gastecom (2026-11-11): pestana "Teclado". Ver DialpadPage.qml.
+                        Loader {
+                            active: mainStackLayout.currentIndex === 5
+                            sourceComponent: DialpadPage {
+                                id: dialpadPage
+                            }
+                            onLoaded: {
+                                item.forceActiveFocus(Qt.TabFocusReason)
                                 focusPageOnNextLoad = false
                             }
                         }

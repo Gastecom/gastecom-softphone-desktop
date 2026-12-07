@@ -20,13 +20,20 @@ REM ===========================================================================
 
 set "GAS_J=%~1"
 if "%GAS_J%"=="" set "GAS_J=3"
+REM  2o argumento opcional PRUEBAS - 07/12/2026: compila la app independiente
+REM  "Gastecom Softphone BETA" en beta. Ejemplo: compilar.bat 3 PRUEBAS
+set "GAS_BUILD=build"
+set "GAS_EXE_NOMBRE=gastecom-softphone"
+if /I "%~2"=="PRUEBAS" set "GAS_BUILD=beta"
+if /I "%~2"=="PRUEBAS" set "GAS_EXE_NOMBRE=gastecom-softphone-beta"
 
 call "%~dp0entorno-compilacion.bat"
 if errorlevel 1 exit /b 1
 
-set "GAS_SRC=C:\Users\izanr\gsp"
-if not exist "%GAS_SRC%\build\build.ninja" (
-  echo ERROR: no hay build\build.ninja. Ejecuta primero configurar.bat
+REM  07/12/2026: a partir de USERPROFILE, antes fijo a C:\Users\izanr.
+set "GAS_SRC=%USERPROFILE%\gsp"
+if not exist "%GAS_SRC%\%GAS_BUILD%\build.ninja" (
+  echo ERROR: no hay %GAS_BUILD%\build.ninja. Ejecuta primero configurar.bat
   exit /b 1
 )
 
@@ -36,7 +43,7 @@ echo === Compilando con %GAS_J% procesos en paralelo ===
 echo Empezado: %DATE% %TIME%
 echo.
 
-cmake --build build --parallel %GAS_J%
+cmake --build %GAS_BUILD% --parallel %GAS_J%
 
 if errorlevel 1 (
   echo.
@@ -50,4 +57,4 @@ echo === COMPILACION CORRECTA ===
 echo Terminado: %DATE% %TIME%
 echo.
 echo El ejecutable deberia estar en:
-echo   %GAS_SRC%\build\OUTPUT\bin\gastecom-softphone.exe
+echo   %GAS_SRC%\%GAS_BUILD%\OUTPUT\bin\%GAS_EXE_NOMBRE%.exe  -tras cmake --install-

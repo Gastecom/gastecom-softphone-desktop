@@ -19,6 +19,7 @@
  */
 
 #include "CoreModel.hpp"
+#include "config.h" // GASTECOM_SBC_HOST
 
 #include <functional>
 #include <vector>
@@ -309,7 +310,11 @@ QString CoreModel::getFetchConfig(QString filePath, bool *error) {
 // (185.179.185.209), confirmado por Izan que ya no esta en uso, y verificado que
 // ese Pi no tiene ningun contenedor de provisioning corriendo. Menos superficie
 // aceptada = menos sitios desde los que repuntar la flota.
-static const QStringList kDominiosProvisioningPermitidos = {QStringLiteral("sbcsoftphone.gastecom.es")};
+// 07/12/2026: se anade el SBC de la propia app (GASTECOM_SBC_HOST). En la app normal es el mismo
+// sbcsoftphone (la lista no cambia). En la variante PRUEBAS anade sbcpruebas.gastecom.es; sbcsoftphone
+// se mantiene porque el portal de pruebas publica sus enlaces como sbcsoftphone.gastecom.es/pruebas/...
+static const QStringList kDominiosProvisioningPermitidos = {QStringLiteral("sbcsoftphone.gastecom.es"),
+                                                            QStringLiteral(GASTECOM_SBC_HOST)};
 
 // Se decide sobre lo que DEVUELVE getFetchConfig(), no sobre lo que entra: esa
 // funcion convierte las rutas relativas en "file://..." y deja las URL absolutas
@@ -574,7 +579,7 @@ void CoreModel::startTeamSubscriptions() {
 	// Mismo dominio que la propia cuenta (reg_identity), no un valor
 	// hardcodeado: asi funciona igual en cualquier perfil, no solo en el de
 	// pruebas.
-	QString domain = "sbcsoftphone.gastecom.es";
+	QString domain = GASTECOM_SBC_HOST;
 	auto account = mCore->getDefaultAccount();
 	if (account && account->getParams() && account->getParams()->getIdentityAddress()) {
 		auto d = account->getParams()->getIdentityAddress()->getDomain();

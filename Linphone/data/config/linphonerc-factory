@@ -45,6 +45,12 @@ ec_filter=MSWebRTCAEC
 
 [ui]
 use_qrcode=0
+# Gastecom (2026-11-11 en Mac, 07/12/2026 en PC; igual que iOS): sin "Crear cuenta" de Linphone.
+assistant_hide_create_account=1
+# Formulario "Cuenta SIP": dominio y transporte ya rellenos con los del SBC. El
+# servidor (TLS 5091) lo fija AccountManager::login() en el codigo (2026-11-24).
+assistant_third_party_sip_account_domain=sbcsoftphone.gastecom.es
+assistant_third_party_sip_account_transport=TLS
 # Mostrar solo el usuario, sin el dominio: se ve "110" y no
 # "sip:110@sbcsoftphone.gastecom.es". El dominio siempre es el mismo y para el
 # usuario es ruido.

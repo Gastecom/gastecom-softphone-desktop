@@ -9,3 +9,11 @@ set(APPLICATION_START_LICENCE "2010")
 set(APPLICATION_SEMVER ${LINPHONEAPP_VERSION})
 
 set(EXECUTABLE_NAME ${LINPHONEAPP_EXECUTABLE_NAME})
+# Gastecom (07/12/2026): SBC al que habla la app. La variante PRUEBAS (ver GASTECOM_PRUEBAS en el
+# CMakeLists.txt raiz) va al SBC de pruebas y lleva su propio identificador.
+if(GASTECOM_PRUEBAS)
+	set(APPLICATION_ID "es.gastecom.softphone.beta")
+	set(GASTECOM_SBC_HOST "sbcpruebas.gastecom.es")
+else()
+	set(GASTECOM_SBC_HOST "sbcsoftphone.gastecom.es")
+endif()

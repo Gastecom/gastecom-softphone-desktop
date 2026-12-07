@@ -273,7 +273,7 @@
       <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="209" />
       <source>manage_account_dialog_remove_account_message</source>
       <extracomment>Si vous souhaitez supprimer définitivement votre compte rendez-vous sur : https://sip.linphone.org</extracomment>
-      <translation>Zure kontua betiko ezabatu nahi baduzu, jo hona: https://subscribe.linphone.org</translation>
+      <translation>Zure kontua betiko ezabatu nahi baduzu, jarri harremanetan Gastecomekin.</translation>
     </message>
     <message>
       <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="266" />

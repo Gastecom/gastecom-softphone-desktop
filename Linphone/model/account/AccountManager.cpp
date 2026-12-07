@@ -19,6 +19,7 @@
  */
 
 #include "AccountManager.hpp"
+#include "config.h" // GASTECOM_SBC_HOST
 #include "tool/accessibility/AccessibilityHelper.hpp"
 
 #include <QDebug>
@@ -68,9 +69,24 @@ bool AccountManager::login(QString username,
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	auto core = CoreModel::getInstance()->getCore();
 	auto factory = linphone::Factory::get();
-	QString assistantFile = (!QString::compare(domain, "sip.linphone.org", Qt::CaseInsensitive) || domain.isEmpty())
-	                            ? "use-app-sip-account.rc"
-	                            : "use-other-sip-account.rc";
+	// Gastecom (2026-11-24): este softphone solo habla con el SBC de Gastecom, que escucha
+	// TLS en el 5091. El codigo original construia el servidor como "sip:<dominio>" (TLS ->
+	// 5061, cerrado en el SBC) y, con el dominio vacio (pantalla principal), usaba la
+	// plantilla de sip.linphone.org. Resultado: el registro nunca llegaba al SBC y la app
+	// mostraba "error de conexion" como si las credenciales fueran malas (cliente nuevo,
+	// cuenta uk5nuu3a). Mismo arreglo que iOS (AccountLoginViewModel.swift) y Android 6.1.8.
+	// 07/12/2026: el host sale de config.h (GASTECOM_SBC_HOST): sbcsoftphone en la app normal,
+	// sbcpruebas en la variante PRUEBAS.
+	static const QString kGastecomSbcDomain = QStringLiteral(GASTECOM_SBC_HOST);
+	static const QString kGastecomSbcServer = QStringLiteral("sip:" GASTECOM_SBC_HOST ":5091;transport=tls");
+	domain = domain.trimmed();
+	if (domain.startsWith(QStringLiteral("sip:"), Qt::CaseInsensitive)) domain = domain.mid(4);
+	if (domain.isEmpty() || !QString::compare(domain, "sip.linphone.org", Qt::CaseInsensitive) ||
+	    !QString::compare(domain.section(':', 0, 0).section(';', 0, 0), kGastecomSbcDomain, Qt::CaseInsensitive))
+		domain = kGastecomSbcDomain; // Tambien quita un ":5091" tecleado en el dominio.
+	const bool isGastecomSbc = !QString::compare(domain, kGastecomSbcDomain, Qt::CaseInsensitive);
+	if (isGastecomSbc) transportType = linphone::TransportType::Tls;
+	QString assistantFile = "use-other-sip-account.rc";
 	auto account = createAccount(assistantFile);
 	auto params = account->getParams()->clone();
 	// Sip address.
@@ -111,6 +127,16 @@ bool AccountManager::login(QString username,
 			}
 			computedServerAddress->setTransport(transportType);
 			params->setServerAddress(computedServerAddress);
+		}
+	}
+	// Gastecom: servidor y ruta fijos al SBC (TLS 5091), salvo que el tecnico rellene a mano
+	// el registrar o el proxy saliente en las opciones avanzadas (eso se respeta mas abajo).
+	if (isGastecomSbc) {
+		params->setLimeServerUrl("");
+		auto sbcAddress = factory->createAddress(Utils::appStringToCoreString(kGastecomSbcServer));
+		if (sbcAddress) {
+			params->setServerAddress(sbcAddress);
+			params->setRoutesAddresses({sbcAddress});
 		}
 	}
 	if (params->setIdentityAddress(identity)) {

@@ -292,22 +292,44 @@ Function AddToPath
 FunctionEnd
 
 Function checkRunning
+	; Gastecom (09/12/2026): tasklist en formato tabla CORTA el nombre de la imagen a 25
+	; caracteres ("gastecom-softphone-beta.e"), asi que con la BETA (27 caracteres) el
+	; find no lo encontraba, se daba por cerrada y se desinstalaba con la app abierta.
+	; En CSV el nombre sale entero. Ademas ya no solo avisa: ofrece cerrarla (taskkill).
 	retry:
 	ClearErrors
-	ExecWait '"cmd" /C ""%SystemRoot%\System32\tasklist" /NH /FI "IMAGENAME eq @CPACK_NSIS_MUI_FINISHPAGE_RUN@" | "%SystemRoot%\System32\find" /I /C "@CPACK_NSIS_MUI_FINISHPAGE_RUN@""' $0
+	ExecWait '"cmd" /C ""%SystemRoot%\System32\tasklist" /FO CSV /NH /FI "IMAGENAME eq @CPACK_NSIS_MUI_FINISHPAGE_RUN@" | "%SystemRoot%\System32\find" /I /C "@CPACK_NSIS_MUI_FINISHPAGE_RUN@""' $0
 	IntCmp $0 1 notRunning
-	MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "@CPACK_NSIS_MUI_FINISHPAGE_RUN@ is running. Please close it first from the application menu and restart the installation." /SD IDCANCEL IDRETRY retry
+	MessageBox MB_YESNO|MB_ICONEXCLAMATION "Gastecom Softphone (@CPACK_NSIS_MUI_FINISHPAGE_RUN@) esta abierto y hay que cerrarlo para continuar.$\n$\nSi hay una llamada en curso se cortara.$\n$\nCerrarlo ahora?" /SD IDNO IDYES killApp
+	Abort
+	killApp:
+	ExecWait '"$SYSDIR\taskkill.exe" /F /IM "@CPACK_NSIS_MUI_FINISHPAGE_RUN@"' $1
+	Sleep 1500
+	ExecWait '"cmd" /C ""%SystemRoot%\System32\tasklist" /FO CSV /NH /FI "IMAGENAME eq @CPACK_NSIS_MUI_FINISHPAGE_RUN@" | "%SystemRoot%\System32\find" /I /C "@CPACK_NSIS_MUI_FINISHPAGE_RUN@""' $0
+	IntCmp $0 1 notRunning
+	MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "No se ha podido cerrar Gastecom Softphone. Cierralo desde el icono de la bandeja (Salir) o el Administrador de tareas y pulsa Reintentar." /SD IDCANCEL IDRETRY retry
 	Abort
 	notRunning:
 FunctionEnd
 
 ;Duplicate function because of shitty behavior of NSIS that need "un." form for uninstaller.
 Function un.checkRunning
+	; Gastecom (09/12/2026): tasklist en formato tabla CORTA el nombre de la imagen a 25
+	; caracteres ("gastecom-softphone-beta.e"), asi que con la BETA (27 caracteres) el
+	; find no lo encontraba, se daba por cerrada y se desinstalaba con la app abierta.
+	; En CSV el nombre sale entero. Ademas ya no solo avisa: ofrece cerrarla (taskkill).
 	retry:
 	ClearErrors
-	ExecWait '"cmd" /C ""%SystemRoot%\System32\tasklist" /NH /FI "IMAGENAME eq @CPACK_NSIS_MUI_FINISHPAGE_RUN@" | "%SystemRoot%\System32\find" /I /C "@CPACK_NSIS_MUI_FINISHPAGE_RUN@""' $0
+	ExecWait '"cmd" /C ""%SystemRoot%\System32\tasklist" /FO CSV /NH /FI "IMAGENAME eq @CPACK_NSIS_MUI_FINISHPAGE_RUN@" | "%SystemRoot%\System32\find" /I /C "@CPACK_NSIS_MUI_FINISHPAGE_RUN@""' $0
 	IntCmp $0 1 notRunning
-	MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "@CPACK_NSIS_MUI_FINISHPAGE_RUN@ is running. Please close it first from the application menu and restart the installation." /SD IDCANCEL IDRETRY retry
+	MessageBox MB_YESNO|MB_ICONEXCLAMATION "Gastecom Softphone (@CPACK_NSIS_MUI_FINISHPAGE_RUN@) esta abierto y hay que cerrarlo para continuar.$\n$\nSi hay una llamada en curso se cortara.$\n$\nCerrarlo ahora?" /SD IDNO IDYES killApp
+	Abort
+	killApp:
+	ExecWait '"$SYSDIR\taskkill.exe" /F /IM "@CPACK_NSIS_MUI_FINISHPAGE_RUN@"' $1
+	Sleep 1500
+	ExecWait '"cmd" /C ""%SystemRoot%\System32\tasklist" /FO CSV /NH /FI "IMAGENAME eq @CPACK_NSIS_MUI_FINISHPAGE_RUN@" | "%SystemRoot%\System32\find" /I /C "@CPACK_NSIS_MUI_FINISHPAGE_RUN@""' $0
+	IntCmp $0 1 notRunning
+	MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "No se ha podido cerrar Gastecom Softphone. Cierralo desde el icono de la bandeja (Salir) o el Administrador de tareas y pulsa Reintentar." /SD IDCANCEL IDRETRY retry
 	Abort
 	notRunning:
 FunctionEnd

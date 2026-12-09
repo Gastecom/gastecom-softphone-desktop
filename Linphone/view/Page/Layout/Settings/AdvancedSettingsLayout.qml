@@ -190,6 +190,19 @@ AbstractSettingsLayout {
 		id: videoCodecsComponent
 		ColumnLayout {
             spacing: Utils.getSizeWithScreenRatio(20)
+			// Gastecom (09/12/2026): control del OpenH264 de Cisco que exige su licencia
+			// (https://www.openh264.org/BINARY_LICENSE.txt): poder activarlo/desactivarlo, con el
+			// texto "OpenH264 Video Codec provided by Cisco Systems, Inc." en el mismo sitio. La app
+			// lo descarga sola al arrancar (Utils::downloadMissingCodecs). No sale en macOS (H264
+			// del sistema). Textos sin qsTr a proposito: el de Cisco va tal cual, en ingles.
+			SwitchSetting {
+				Layout.fillWidth: true
+				visible: UtilsCpp.hasOpenH264Download()
+				titleText: "OpenH264 Video Codec provided by Cisco Systems, Inc."
+				subTitleText: "Necesario para las videollamadas. La app lo descarga de Cisco (openh264.org). Si lo desactivas no habrá vídeo; el cambio es completo al reiniciar la app."
+				checked: UtilsCpp.isOpenH264Allowed()
+				onToggled: UtilsCpp.setOpenH264Allowed(checked)
+			}
 			ListView {
 				id: videoCodecList
 				Layout.preferredHeight: contentHeight
@@ -221,6 +234,9 @@ AbstractSettingsLayout {
 			}
 			ListView {
 				id: payloadList
+				// Gastecom (09/12/2026): oculta. Era el interruptor de upstream para descargar el
+				// H264 a mano; lo sustituye el de arriba (descarga automatica + activar/desactivar).
+				visible: false
 				Layout.preferredHeight: contentHeight
 				Layout.fillWidth: true
                 spacing: Utils.getSizeWithScreenRatio(20)

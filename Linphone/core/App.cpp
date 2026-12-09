@@ -693,6 +693,8 @@ void App::initCore() {
 		    CoreModel::getInstance()->setPathsAfterCreation();
 		    lDebug() << log().arg("Checking downloaded codecs updates");
 		    Utils::checkDownloadedCodecsUpdates();
+		    // Gastecom (09/12/2026): si falta el OpenH264 de Cisco, se descarga ya (sin el, video no).
+		    Utils::downloadMissingCodecs();
 		    lDebug() << log().arg("Setting Video Codec Priority Policy");
 		    CoreModel::getInstance()->getCore()->setVideoCodecPriorityPolicy(linphone::CodecPriorityPolicy::Auto);
 		    CoreModel::getInstance()->getCore()->setChatMessageFilesDirectories(

@@ -34,6 +34,9 @@ class DownloadablePayloadTypeCore : public PayloadTypeCore {
 public:
 	Q_INVOKABLE void downloadAndExtract(bool isUpdate = false);
 	bool shouldDownloadUpdate();
+	// Gastecom (09/12/2026): true si el binario ya esta en la carpeta de codecs del usuario
+	// (%LOCALAPPDATA%\<app>\codecs). Lo usa la descarga automatica (Utils::downloadMissingCodecs).
+	bool isInstalled() const;
 
 	static QSharedPointer<DownloadablePayloadTypeCore> create(PayloadTypeCore::Family family,
 	                                                          const QString &mime,

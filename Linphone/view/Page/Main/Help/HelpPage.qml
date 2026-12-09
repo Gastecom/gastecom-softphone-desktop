@@ -121,6 +121,21 @@ AbstractMainPage {
 					Qt.openUrlExternally(applicationLicenceUrl)
 				}
 			}
+			// Gastecom (09/12/2026): aviso y licencia del OpenH264 de Cisco, que la app descarga
+			// para el video (condiciones 3 y 4 de https://www.openh264.org/BINARY_LICENSE.txt).
+			// Tambien va en la pagina de licencia del instalador (cmake/install/install.cmake).
+			HelpIconLabelButton {
+				Layout.fillWidth: true
+				visible: UtilsCpp.hasOpenH264Download()
+				iconSource: AppIcons.license
+				titleLineCount: 2
+				title: "OpenH264 Video Codec provided by Cisco Systems, Inc."
+				subTitle: "Licencia del códec de vídeo H264 de Cisco"
+				onClicked: {
+					rightPanelStackView.clear()
+					Qt.openUrlExternally("https://www.openh264.org/BINARY_LICENSE.txt")
+				}
+			}
 			HelpIconLabelButton {
 				Layout.fillWidth: true
 				iconSource: AppIcons.world

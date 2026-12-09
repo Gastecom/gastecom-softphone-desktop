@@ -142,6 +142,11 @@ void DownloadablePayloadTypeCore::downloadAndExtract(bool isUpdate) {
 	fileDownloader->download();
 }
 
+// Gastecom (09/12/2026): ver la cabecera.
+bool DownloadablePayloadTypeCore::isInstalled() const {
+	return QFileInfo::exists(Paths::getCodecsDirPath() + mInstallName);
+}
+
 bool DownloadablePayloadTypeCore::shouldDownloadUpdate() {
 	auto codecsFolder = Paths::getCodecsDirPath();
 	QString versionFilePath = codecsFolder + mMimeType + ".txt";

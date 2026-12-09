@@ -227,6 +227,16 @@ public:
 
 	static QList<QSharedPointer<DownloadablePayloadTypeCore>> getDownloadableVideoPayloadTypes();
 	static void checkDownloadedCodecsUpdates();
+	// Gastecom (09/12/2026, decision de Izan): la app descarga ella sola el OpenH264 de Cisco.
+	// El portal manda video SOLO H264 y el PC no lleva H264 propio (no repartimos openh264.dll:
+	// patentes), asi que sin esto el PC se queda sin video. Licencia del binario de Cisco: lo
+	// descarga el propio usuario de Cisco y puede activarlo/desactivarlo (Ajustes > Avanzado >
+	// Codecs de video). En macOS no aplica: usa el H264 del sistema (VideoToolbox).
+	static void downloadMissingCodecs();                      // hilo de Linphone
+	static bool isOpenH264AllowedInModel();                   // hilo de Linphone
+	Q_INVOKABLE static bool isOpenH264Allowed();              // QML (hilo principal)
+	Q_INVOKABLE static void setOpenH264Allowed(bool allowed); // QML (hilo principal)
+	Q_INVOKABLE static bool hasOpenH264Download();            // QML: false en macOS
 
 	static inline QString coreStringToAppString(const std::string &str) {
 		if (Constants::LinphoneLocaleEncoding == QString("UTF-8")) return QString::fromStdString(str);

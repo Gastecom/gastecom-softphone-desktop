@@ -628,6 +628,12 @@ void ToolModel::loadDownloadedCodecs() {
 		QFileInfo info(it.next());
 		const QString filename(info.fileName());
 		if (QLibrary::isLibrary(filename)) {
+			// Gastecom (09/12/2026): si el usuario ha desactivado el OpenH264 de Cisco (Ajustes >
+			// Avanzado), no se carga: es el control que exige su licencia. Ver Utils::downloadMissingCodecs.
+			if (filename == QLatin1String(Constants::H264InstallName) && !Utils::isOpenH264AllowedInModel()) {
+				lInfo() << QStringLiteral("[ToolModel] `%1` desactivado por el usuario: no se carga").arg(filename);
+				continue;
+			}
 			qInfo() << QStringLiteral("Loading `%1` symbols…").arg(filename);
 			auto library = QLibrary(info.filePath());
 			if (!library.load()) // lib.load())

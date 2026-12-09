@@ -136,7 +136,10 @@ AbstractWindow {
 		function onRegistrationStateChanged() {
 			if (LoginPageCpp.registrationState === LinphoneEnums.RegistrationState.Ok) {
 				openMainPage(true)
-				proposeH264CodecsDownload()
+				// Gastecom (09/12/2026): ya no se pregunta. La app descarga el OpenH264 de Cisco
+				// sola al arrancar (Utils::downloadMissingCodecs) y el usuario lo controla en
+				// Ajustes > Avanzado; el dialogo saldria mientras la descarga ya esta en marcha.
+				// proposeH264CodecsDownload()
 			}
 		}
 	}

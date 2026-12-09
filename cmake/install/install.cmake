@@ -207,6 +207,15 @@ if(${ENABLE_APP_PACKAGING})
 	
 	if(ENABLE_APP_LICENSE)
 		set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSE.txt")
+		# Gastecom (09/12/2026): en Windows/Linux la app descarga el OpenH264 de Cisco y su
+		# licencia (condicion 4) obliga a reproducir su aviso donde se presentan las licencias:
+		# la pagina de licencia del instalador muestra la GPL + ese aviso. macOS no lo usa.
+		if(WIN32 OR (UNIX AND NOT APPLE))
+			file(READ "${CMAKE_SOURCE_DIR}/LICENSE.txt" GASTECOM_GPL_TEXT)
+			file(READ "${CMAKE_SOURCE_DIR}/cmake/install/OPENH264-CISCO-BINARY-LICENSE.txt" GASTECOM_CISCO_TEXT)
+			file(WRITE "${CMAKE_BINARY_DIR}/LICENSE-con-OpenH264.txt" "${GASTECOM_GPL_TEXT}\n\n${GASTECOM_CISCO_TEXT}")
+			set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_BINARY_DIR}/LICENSE-con-OpenH264.txt")
+		endif()
 	else()
 		unset(CPACK_RESOURCE_FILE_LICENSE)
 	endif()

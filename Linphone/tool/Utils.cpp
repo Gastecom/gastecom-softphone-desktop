@@ -40,6 +40,7 @@
 #include "model/tool/ToolModel.hpp"
 #include "tool/providers/AvatarProvider.hpp"
 
+#include <atomic> // Gastecom (09/12/2026): descarga del OpenH264 de Cisco
 #include <limits.h>
 #include <signal.h>
 
@@ -71,6 +72,7 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QSvgRenderer>
+#include <QTimer> // Gastecom (09/12/2026): reintentos de la descarga del OpenH264
 
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -1648,6 +1650,117 @@ void Utils::checkDownloadedCodecsUpdates() {
 	for (auto codec : getDownloadableVideoPayloadTypes()) {
 		if (codec->shouldDownloadUpdate()) App::postCoreAsync([codec]() { codec->downloadAndExtract(true); });
 	}
+}
+
+// ---------------------------------------------------------------------------------------------
+// Gastecom (09/12/2026): OpenH264 de Cisco descargado por la app. Ver Utils.hpp.
+//
+// Upstream solo lo descarga si el usuario lo pide: un dialogo tras entrar con el formulario de
+// login (MainWindow.qml, proposeH264CodecsDownload) o el interruptor de Ajustes. Nuestros
+// usuarios entran por aprovisionamiento remoto, nunca ven ese dialogo, y por eso el PC no tenia
+// H264. Aqui se descarga al arrancar si falta. La descarga (DownloadablePayloadTypeCore)
+// comprueba la suma SHA-256 de Constants::PluginH264Check y, al terminar, carga la DLL y
+// recarga los plugins: liblinphone relee entonces la seccion de codecs (codecs_config_read) y
+// el H264 del XML del portal queda activo sin reiniciar.
+// ---------------------------------------------------------------------------------------------
+
+// Hay una descarga en marcha: que el interruptor de Ajustes no lance otra encima.
+static std::atomic_bool sGastecomCodecDownloading{false};
+// Reintentos en la misma sesion. FileDownloader corta si pasan unos segundos sin recibir
+// datos, y al arrancar (CPU ocupada, antivirus inspeccionando el HTTPS) puede pasar: el 09/12
+// el primer intento fallo asi y el segundo bajo en 3 s. Sin esto habria que esperar a reiniciar.
+static int sGastecomCodecRetries = 0;
+static constexpr int GastecomCodecMaxRetries = 3;
+static constexpr int GastecomCodecRetryMs = 60 * 1000;
+
+bool Utils::hasOpenH264Download() {
+#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
+	return true;
+#else
+	return false;
+#endif
+}
+
+bool Utils::isOpenH264AllowedInModel() {
+#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
+	auto coreModel = CoreModel::getInstance();
+	if (!coreModel || !coreModel->getCore()) return true;
+	return coreModel->getCore()->getConfig()->getInt(Constants::GastecomSection, Constants::OpenH264AllowedKey, 1) != 0;
+#else
+	return false;
+#endif
+}
+
+bool Utils::isOpenH264Allowed() {
+	bool allowed = false;
+	App::postModelSync([&allowed]() { allowed = isOpenH264AllowedInModel(); });
+	return allowed;
+}
+
+void Utils::setOpenH264Allowed(bool allowed) {
+#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
+	App::postModelAsync([allowed]() {
+		auto core = CoreModel::getInstance()->getCore();
+		core->getConfig()->setInt(Constants::GastecomSection, Constants::OpenH264AllowedKey, allowed ? 1 : 0);
+		core->getConfig()->sync();
+		if (allowed) {
+			lInfo() << "[Gastecom] OpenH264 de Cisco ACTIVADO por el usuario";
+			ToolModel::loadDownloadedCodecs(); // ya descargado: se carga ahora
+			downloadMissingCodecs();           // si no: se descarga y se carga al terminar
+		} else {
+			// Una DLL cargada no se puede descargar del proceso con seguridad: se deja de ofrecer
+			// H264 ya, y en el siguiente arranque ToolModel::loadDownloadedCodecs ni la carga.
+			lInfo() << "[Gastecom] OpenH264 de Cisco DESACTIVADO por el usuario (del todo al reiniciar)";
+			if (auto h264 = core->getPayloadType("H264", 90000, -1)) h264->enable(false);
+		}
+	});
+#else
+	Q_UNUSED(allowed)
+#endif
+}
+
+void Utils::downloadMissingCodecs() {
+#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
+	if (!isOpenH264AllowedInModel()) {
+		lInfo() << "[Gastecom] OpenH264 desactivado por el usuario: no se descarga";
+		return;
+	}
+	for (auto codec : getDownloadableVideoPayloadTypes()) {
+		if (codec->isInstalled()) continue;
+		if (sGastecomCodecDownloading.exchange(true)) {
+			lInfo() << "[Gastecom] Ya hay una descarga de codec en marcha";
+			return;
+		}
+		lInfo() << "[Gastecom] Falta el codec" << codec->getMimeType() << ": se descarga de Cisco";
+		App::postCoreAsync([codec]() {
+			// downloadAndExtract es asincrono y la descarga cuelga del objeto: si se destruyera
+			// al salir de aqui, se cortaria. Se guarda hasta que cierre la app (uno por arranque).
+			static QList<QSharedPointer<DownloadablePayloadTypeCore>> sDescargas;
+			sDescargas.append(codec);
+			auto fin = []() { sGastecomCodecDownloading = false; };
+			QObject::connect(codec.get(), &DownloadablePayloadTypeCore::loaded, codec.get(), [fin](bool ok) {
+				lInfo() << "[Gastecom] Codec descargado de Cisco" << (ok ? "y cargado" : "pero NO se pudo cargar");
+				fin();
+			});
+			QObject::connect(codec.get(), &DownloadablePayloadTypeCore::downloadError, codec.get(), [fin]() {
+				fin();
+				if (++sGastecomCodecRetries <= GastecomCodecMaxRetries) {
+					lWarning() << "[Gastecom] No se pudo descargar el codec de Cisco; reintento"
+					           << sGastecomCodecRetries << "de" << GastecomCodecMaxRetries << "en 60 s";
+					QTimer::singleShot(GastecomCodecRetryMs, App::getInstance(),
+					                   []() { App::postModelAsync([]() { Utils::downloadMissingCodecs(); }); });
+				} else {
+					lWarning() << "[Gastecom] No se pudo descargar el codec de Cisco; se vuelve a probar al arrancar";
+				}
+			});
+			QObject::connect(codec.get(), &DownloadablePayloadTypeCore::extractError, codec.get(), [fin]() {
+				lWarning() << "[Gastecom] No se pudo descomprimir/guardar el codec de Cisco";
+				fin();
+			});
+			codec->downloadAndExtract(false);
+		});
+	}
+#endif
 }
 
 // VARIANT CREATORS

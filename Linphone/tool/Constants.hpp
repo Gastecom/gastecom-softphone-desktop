@@ -209,27 +209,38 @@ public:
 //								CISCO
 //--------------------------------------------------------------------------------
 #if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
-	static constexpr char H264Description[] = "Provided by CISCO SYSTEM,INC";
+	// Gastecom (09/12/2026): texto EXACTO que exige la licencia del binario de Cisco
+	// (https://www.openh264.org/BINARY_LICENSE.txt, condicion 3) alli donde el usuario controla
+	// su uso. Antes "Provided by CISCO SYSTEM,INC", que no es el texto pedido.
+	static constexpr char H264Description[] = "OpenH264 Video Codec provided by Cisco Systems, Inc.";
+	// Clave de linphonerc ([gastecom] openh264) con la que el usuario activa/desactiva el
+	// binario de Cisco (condicion 2 de la licencia). Sin la clave = 1: se descarga y se usa
+	// sin preguntar (el portal manda video solo H264 y sin el el PC no tiene video).
+	static constexpr char GastecomSection[] = "gastecom";
+	static constexpr char OpenH264AllowedKey[] = "openh264";
 #endif // if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
 
 #ifdef Q_OS_LINUX
 	static constexpr char LibraryExtension[] = "so";
 	static constexpr char H264InstallName[] = "libopenh264.so";
 #ifdef Q_PROCESSOR_X86_64
-	static constexpr char PluginUrlH264[] = "http://ciscobinary.openh264.org/libopenh264-2.2.0-linux64.6.so.bz2";
+	static constexpr char PluginUrlH264[] = "https://ciscobinary.openh264.org/libopenh264-2.2.0-linux64.6.so.bz2";
 	static constexpr char PluginH264Check[] = "45ba1aaeb6213c19cd9622b79788e16b05beabc4d16a3a74e57f046a0826fd77";
 #else
-	static constexpr char PluginUrlH264[] = "http://ciscobinary.openh264.org/libopenh264-2.2.0-linux32.6.so.bz2";
+	static constexpr char PluginUrlH264[] = "https://ciscobinary.openh264.org/libopenh264-2.2.0-linux32.6.so.bz2";
 	static constexpr char PluginH264Check[] = "bf18e0e79c4a23018b0ea5ad6d7dd14fd1b6a6189d2f88fd56dece019fc415c8";
 #endif // ifdef Q_PROCESSOR_X86_64
 #elif defined(Q_OS_WIN)
 	static constexpr char LibraryExtension[] = "dll";
 	static constexpr char H264InstallName[] = "openh264.dll";
 #ifdef Q_OS_WIN64
-	static constexpr char PluginUrlH264[] = "http://ciscobinary.openh264.org/openh264-2.2.0-win64.dll.bz2";
+	// Gastecom (09/12/2026): por HTTPS (antes http); es el mismo fichero, la suma de abajo
+	// coincide (comprobado el 09/12). Version 2.2.0 (ABI 6) = la de external/openh264 del SDK,
+	// con la que se compila libmsopenh264.dll: no cambiar una sin la otra.
+	static constexpr char PluginUrlH264[] = "https://ciscobinary.openh264.org/openh264-2.2.0-win64.dll.bz2";
 	static constexpr char PluginH264Check[] = "799e08c418b6cdeadfbe18d027392158face4a5c901d41f83712a20f0d41ad7d";
 #else
-	static constexpr char PluginUrlH264[] = "http://ciscobinary.openh264.org/openh264-2.2.0-win32.dll.bz2";
+	static constexpr char PluginUrlH264[] = "https://ciscobinary.openh264.org/openh264-2.2.0-win32.dll.bz2";
 	static constexpr char PluginH264Check[] = "2205097a3a309271e15879b25a905eb290cfdd7fd7a8a0c1037e0458e5dc1f21";
 #endif // ifdef Q_OS_WIN64
 #endif // ifdef Q_OS_LINUX

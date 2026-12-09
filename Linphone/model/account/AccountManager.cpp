@@ -79,6 +79,17 @@ bool AccountManager::login(QString username,
 	// sbcpruebas en la variante PRUEBAS.
 	static const QString kGastecomSbcDomain = QStringLiteral(GASTECOM_SBC_HOST);
 	static const QString kGastecomSbcServer = QStringLiteral("sip:" GASTECOM_SBC_HOST ":5091;transport=tls");
+	// Gastecom (09/12/2026): al PEGAR el usuario se cuela a veces el salto de linea del final
+	// (Izan, ext 103 de pruebas): la cuenta quedaba como "sip:xte7qp82%0a@..." y el SBC no la
+	// conoce, asi que nunca registraba y parecia un fallo de credenciales. Al usuario y al nombre
+	// se les quitan espacios y saltos de linea de los extremos; a la contrasena SOLO los saltos
+	// de linea (un espacio al final podria ser parte de una contrasena puesta a mano).
+	username = username.trimmed();
+	displayName = displayName.trimmed();
+	while (password.endsWith(QLatin1Char('\n')) || password.endsWith(QLatin1Char('\r')))
+		password.chop(1);
+	while (password.startsWith(QLatin1Char('\n')) || password.startsWith(QLatin1Char('\r')))
+		password.remove(0, 1);
 	domain = domain.trimmed();
 	if (domain.startsWith(QStringLiteral("sip:"), Qt::CaseInsensitive)) domain = domain.mid(4);
 	if (domain.isEmpty() || !QString::compare(domain, "sip.linphone.org", Qt::CaseInsensitive) ||

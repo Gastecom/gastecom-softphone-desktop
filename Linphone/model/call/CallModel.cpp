@@ -52,6 +52,21 @@ CallModel::~CallModel() {
 void CallModel::accept(bool withVideo) {
 	mustBeInLinphoneThread(log().arg(Q_FUNC_INFO));
 	auto core = CoreModel::getInstance()->getCore();
+	// Gastecom (09/12/2026): los dos botones de contestar (ventana de llamada y notificacion)
+	// llaman con withVideo=false, asi que upstream contesta SIEMPRE con la camara apagada y una
+	// videollamada entrante solo se veia en un sentido hasta encender la camara a mano (Izan:
+	// 102 -> 103 sin video; 103 -> 102 si). Igual que Android/iOS: si la llamada entrante trae
+	// video y la politica es enviar y recibir ([video] automatically_accept_direction=3, la que
+	// manda el portal en el XML), se contesta con video y camara.
+	if (!withVideo) {
+		auto remoteParams = mMonitor->getRemoteParams();
+		const bool remoteVideo = remoteParams && remoteParams->videoEnabled();
+		const int policyDirection = core->getConfig()->getInt("video", "automatically_accept_direction", 2);
+		if (remoteVideo && policyDirection == 3) {
+			lInfo() << log().arg("[Gastecom] Llamada entrante con video: se contesta con camara");
+			withVideo = true;
+		}
+	}
 	auto params = core->createCallParams(mMonitor);
 	params->setRecordFile(
 	    Paths::getCapturesDirPath()
@@ -480,13 +495,18 @@ void CallModel::onStateChanged(const std::shared_ptr<linphone::Call> &call,
 		auto params = call->getParams();
 		auto videoDirection = params->getVideoDirection();
 		auto remoteVideoDirection = call->getRemoteParams()->getVideoDirection();
+		// Gastecom (09/12/2026): cuando el otro extremo pasa de audio a video y el SDK lo acepta solo
+		// (politica automatically_accept_direction=3), CallParams::cameraEnabled() se queda en false
+		// aunque la camara SI esta enviando (el otro extremo nos ve) y la UI no mostraba el video local.
+		// Se usa tambien el estado real del stream de video de la llamada: Call::cameraEnabled().
+		const bool camaraLlamada = params->cameraEnabled() || call->cameraEnabled();
 		lInfo() << log().arg("State changed, camera enabled =") << params->cameraEnabled()
-		        << "| video direction =" << (int)videoDirection;
+		        << "| camera llamada =" << call->cameraEnabled() << "| video direction =" << (int)videoDirection;
 		emit localVideoEnabledChanged(videoDirection == linphone::MediaDirection::SendOnly ||
 		                              videoDirection == linphone::MediaDirection::SendRecv);
 		emit cameraEnabledChanged((videoDirection == linphone::MediaDirection::SendOnly ||
 		                           videoDirection == linphone::MediaDirection::SendRecv) &&
-		                          params->cameraEnabled());
+		                          camaraLlamada);
 		emit remoteVideoEnabledChanged(remoteVideoDirection == linphone::MediaDirection::SendOnly ||
 		                               remoteVideoDirection == linphone::MediaDirection::SendRecv);
 		updateConferenceVideoLayout();

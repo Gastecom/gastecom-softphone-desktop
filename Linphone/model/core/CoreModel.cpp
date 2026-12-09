@@ -480,7 +480,11 @@ void CoreModel::migrate() {
 		if (!config->hasEntry("video", "automatically_accept")) config->setInt("video", "automatically_accept", 1);
 		if (!config->hasEntry("video", "automatically_initiate")) config->setInt("video", "automatically_initiate", 0);
 		// Force automatically accept direction to receive only for 6.x version for asymetrical video
-		config->setInt("video", "automatically_accept_direction", 2);
+		// Gastecom (09/12/2026): 3 (enviar y recibir), no 2 (solo recibir). Con 2, cuando el otro
+		// pasa a video el PC lo acepta sin mandar su camara (a=recvonly) y la videollamada sale en
+		// un solo sentido. 3 es lo que pone el portal en el XML a todos los terminales; esto cubre
+		// las cuentas dadas de alta a mano (sin XML). Solo se aplica al crear/migrar el linphonerc.
+		config->setInt("video", "automatically_accept_direction", 3);
 		lInfo() << log().arg("Migrating) Video Policy for version 7.");
 	}
 

@@ -633,6 +633,9 @@ FunctionEnd
 
 ;--------------------------------
 ;Pages
+  ; Gastecom (10/12/2026): en castellano el titulo "Bienvenido al Asistente de Instalacion de
+  ; Gastecom Softphone 6.1.8" ocupa 3 lineas y con el hueco por defecto (2) se cortaba la version.
+  !define MUI_WELCOMEPAGE_TITLE_3LINES
   !insertmacro MUI_PAGE_WELCOME
 
   !if @CPACK_RESOURCE_FILE_LICENSE_PROVIDED@
@@ -654,6 +657,7 @@ FunctionEnd
   @CPACK_NSIS_PAGE_COMPONENTS@
 
   !insertmacro MUI_PAGE_INSTFILES
+  !define MUI_FINISHPAGE_TITLE_3LINES
   !insertmacro MUI_PAGE_FINISH
 
   !insertmacro MUI_UNPAGE_CONFIRM

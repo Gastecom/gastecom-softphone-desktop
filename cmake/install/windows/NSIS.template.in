@@ -579,7 +579,7 @@ Function InstDirValidation
 	Call isEmptyDir
 	Pop $0
 	StrCmp $0 0 0 isEmpty
-		MessageBox MB_YESNO|MB_ICONEXCLAMATION "The folder: $INSTDIR already exists.$\r$\n$\r$\nWould you like to install to that folder anyway?$\r$\nIt will be deleted before installation." IDYES true IDNO false
+		MessageBox MB_YESNO|MB_ICONEXCLAMATION "La carpeta $INSTDIR ya existe.$\r$\n$\r$\nQuieres instalar en esa carpeta de todos modos?$\r$\nSe borrara antes de la instalacion." IDYES true IDNO false
 		true:
 			Goto next
 		false:
@@ -609,7 +609,7 @@ Function DownloadFile
     Pop $1
     StrCmp $1 "success" success
     StrCmp $1 "Cancelled" cancel
-    MessageBox MB_OK "Download failed: $1"
+    MessageBox MB_OK "Fallo en la descarga: $1"
   cancel:
     Return
   success:
@@ -1016,11 +1016,12 @@ Function .onInit
 
 notRunning:
 
+  ; Gastecom (10/12/2026): mensajes del instalador en castellano (sin tildes, como el resto de la plantilla)
   ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@" "UninstallString"
   StrCmp $0 "" inst
 
   MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION \
-  "@CPACK_PACKAGE_NAME@ is already installed. $\n$\nDo you want to continue and uninstall the old version before installing the new one?" \
+  "@CPACK_PACKAGE_NAME@ ya esta instalado.$\n$\nQuieres continuar? Se desinstalara la version anterior antes de instalar la nueva. Tus cuentas y ajustes se conservan." \
   IDOK uninst
   Abort
 
@@ -1033,7 +1034,7 @@ uninst:
 
   IfErrors uninst_failed inst
 uninst_failed:
-  MessageBox MB_OK|MB_ICONSTOP "Uninstall failed."
+  MessageBox MB_OK|MB_ICONSTOP "No se ha podido desinstalar la version anterior."
   Abort
 
 

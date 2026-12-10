@@ -145,6 +145,16 @@
         <extracomment>"Unable to add account."</extracomment>
         <translation>No se ha podido añadir la cuenta.</translation>
     </message>
+    <message>
+        <location filename="../../model/account/AccountManager.cpp" line="146" />
+        <source>assistant_account_login_outbound_proxy_uri_error</source>
+        <translation>La URI del proxy de salida no es válida. Debe tener el formato: sip:&lt;host&gt;:&lt;puerto&gt;;transport=&lt;transporte&gt; (:&lt;puerto&gt; es opcional)</translation>
+    </message>
+    <message>
+        <location filename="../../model/account/AccountManager.cpp" line="133" />
+        <source>assistant_account_login_registrar_uri_error</source>
+        <translation>La URI del registrador no es válida. Debe tener el formato: sip:&lt;host&gt;:&lt;puerto&gt;;transport=&lt;transporte&gt; (:&lt;puerto&gt; es opcional)</translation>
+    </message>
 </context>
 <context>
     <name>AccountModel</name>
@@ -304,6 +314,26 @@
         <extracomment>"No information"</extracomment>
         <translation>Sin información</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="127" />
+        <source>copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="129" />
+        <source>account_settings_sip_address_copied_message</source>
+        <translation>Tu dirección SIP se ha copiado al portapapeles</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="133" />
+        <source>account_settings_sip_address_copied_error_message</source>
+        <translation>Error al copiar tu dirección SIP</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/AccountSettingsGeneralLayout.qml" line="276" />
+        <source>no_device_message</source>
+        <translation>No se ha encontrado ningún dispositivo</translation>
+    </message>
 </context>
 <context>
     <name>AccountSettingsPage</name>
@@ -452,6 +482,21 @@
         <source>account_settings_lime_server_url_title</source>
         <extracomment>"URL du serveur d’échange de clés de chiffrement"</extracomment>
         <translation>URL del servidor Lime</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/AccountSettingsParametersLayout.qml" line="68" />
+        <source>mwi_server_address_tooltip</source>
+        <translation>Dirección del servidor MWI que envía las notificaciones SIP de buzón de voz nuevo</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/AccountSettingsParametersLayout.qml" line="90" />
+        <source>voicemail_address_tooltip</source>
+        <translation>Dirección SIP que se marca al pulsar el botón del buzón de voz</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/AccountSettingsParametersLayout.qml" line="282" />
+        <source>account_settings_ccmp_server_url_title</source>
+        <translation>URL del servidor CCMP</translation>
     </message>
 </context>
 <context>
@@ -700,6 +745,41 @@
         <source>mark_all_read_action</source>
         <translation>Marcar todo como leído</translation>
     </message>
+    <message>
+        <location filename="../../core/App.cpp" line="503" />
+        <source>info_popup_error_checking_update</source>
+        <translation>Ha ocurrido un error al buscar actualizaciones. Inténtalo más tarde o contacta con soporte.</translation>
+    </message>
+    <message>
+        <location filename="../../core/App.cpp" line="510" />
+        <source>info_popup_new_version_download_label</source>
+        <translation>¡Descárgala!</translation>
+    </message>
+    <message>
+        <location filename="../../core/App.cpp" line="513" />
+        <source>info_popup_new_version_available_title</source>
+        <translation>¡Nueva versión disponible!</translation>
+    </message>
+    <message>
+        <location filename="../../core/App.cpp" line="515" />
+        <source>info_popup_new_version_available_message</source>
+        <translation>Hay una versión nueva (%1) disponible en %2</translation>
+    </message>
+    <message>
+        <location filename="../../core/App.cpp" line="523" />
+        <source>info_popup_version_up_to_date_title</source>
+        <translation>Actualizada</translation>
+    </message>
+    <message>
+        <location filename="../../core/App.cpp" line="525" />
+        <source>info_popup_version_up_to_date_message</source>
+        <translation>Tu versión está actualizada</translation>
+    </message>
+    <message>
+        <location filename="../../core/App.cpp" line="1716" />
+        <source>check_for_update</source>
+        <translation>Buscar actualizaciones</translation>
+    </message>
 </context>
 <context>
     <name>AuthenticationDialog</name>
@@ -737,6 +817,11 @@
         <source>assistant_account_login_missing_password</source>
         <extracomment>Veuillez saisir un mot de passe</extracomment>
         <translation>Escribe una contraseña</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/Dialog/AuthenticationDialog.qml" line="79" />
+        <source>mandatory_field_accessible_name</source>
+        <translation>%1 obligatorio</translation>
     </message>
 </context>
 <context>
@@ -892,6 +977,11 @@
         <extracomment>"Appel Video"</extracomment>
         <translation>Videollamada</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Container/Call/CallHistoryLayout.qml" line="155" />
+        <source>contact_conversation_action</source>
+        <translation>Conversación</translation>
+    </message>
 </context>
 <context>
     <name>CallHistoryListView</name>
@@ -900,6 +990,26 @@
         <source>call_name_accessible_button</source>
         <extracomment>Call %1</extracomment>
         <translation>Llamar a %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Call/CallHistoryListView.qml" line="260" />
+        <source>call_history_entry_accessible_name</source>
+        <translation>%1 - %2 - %3 - flecha derecha para devolver la llamada</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Call/CallHistoryListView.qml" line="262" />
+        <source>notification_missed_call_title</source>
+        <translation>Llamada perdida</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Call/CallHistoryListView.qml" line="264" />
+        <source>call_outgoing</source>
+        <translation>Llamada saliente</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Call/CallHistoryListView.qml" line="266" />
+        <source>call_audio_incoming</source>
+        <translation>Llamada entrante</translation>
     </message>
 </context>
 <context>
@@ -1818,6 +1928,21 @@
         <extracomment>"Désactiver le son"</extracomment>
         <translation>Silenciar el altavoz</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="530" />
+        <source>conference_end_to_end_encrypted</source>
+        <translation>Reunión cifrada de extremo a extremo</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="532" />
+        <source>conference_srtp_point_to_point_encrypted</source>
+        <translation>Reunión cifrada punto a punto</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Window/Call/CallsWindow.qml" line="1443" />
+        <source>call_action_accept_call</source>
+        <translation>Aceptar la llamada</translation>
+    </message>
 </context>
 <context>
     <name>CarddavSettingsLayout</name>
@@ -1905,6 +2030,11 @@
         <source>settings_contacts_carddav_use_as_default_title</source>
         <extracomment>"Stocker ici les contacts nouvellement crées"</extracomment>
         <translation>Guardar aquí los contactos nuevos</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/CarddavSettingsLayout.qml" line="32" />
+        <source>save</source>
+        <translation>Guardar</translation>
     </message>
 </context>
 <context>
@@ -2037,6 +2167,21 @@
         <extracomment>This conversation and all its messages will be deleted. Do You want to continue ?</extracomment>
         <translation>Se eliminarán esta conversación y todos sus mensajes. ¿Quieres continuar?</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatListView.qml" line="332" />
+        <source>chat</source>
+        <translation>Chat %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatListView.qml" line="470" />
+        <source>focused_chat_accessible_label</source>
+        <translation>Chat %1 %2</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatListView.qml" line="472" />
+        <source>unread_messages_accessible_label</source>
+        <translation>: %1 mensajes sin leer</translation>
+    </message>
 </context>
 <context>
     <name>ChatMessage</name>
@@ -2118,6 +2263,21 @@
         <extracomment>"Delete"</extracomment>
         <translation>Eliminar</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessage.qml" line="442" />
+        <source>chat_message_send_again</source>
+        <translation>Reenviar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessage.qml" line="465" />
+        <source>menu_edit_chat_message</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessage.qml" line="319" />
+        <source>conversation_message_edited_label</source>
+        <translation>Editado</translation>
+    </message>
 </context>
 <context>
     <name>ChatMessageContentCore</name>
@@ -2132,6 +2292,16 @@
         <source>popup_open_file_error_does_not_exist_message</source>
         <extracomment>Could not open file : unknown path %1</extracomment>
         <translation>No se ha podido abrir el fichero: ruta desconocida %1</translation>
+    </message>
+    <message>
+        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="111" />
+        <source>download_file_default_error</source>
+        <translation>Error al descargar el fichero %1</translation>
+    </message>
+    <message>
+        <location filename="../../core/chat/message/content/ChatMessageContentCore.cpp" line="112" />
+        <source>info_popup_error_title</source>
+        <translation>Error</translation>
     </message>
 </context>
 <context>
@@ -2184,6 +2354,36 @@ Error</extracomment>
 </context>
 <context>
     <name>ChatMessageContentModel</name>
+    <message>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="87" />
+        <source>download_error_object_doesnt_exist</source>
+        <translation>Error interno: el mensaje asociado a este contenido ya no existe</translation>
+    </message>
+    <message>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="104" />
+        <source>download_file_server_error</source>
+        <translation>Error al descargar el contenido: %1</translation>
+    </message>
+    <message>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="114" />
+        <source>download_file_error_no_safe_file_path</source>
+        <translation>No se puede crear una ruta segura para: %1</translation>
+    </message>
+    <message>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="123" />
+        <source>download_file_error_file_transfer_unavailable</source>
+        <translation>Este fichero ya se descargó y ya no está en el servidor. El otro usuario tiene que volver a enviarlo</translation>
+    </message>
+    <message>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="128" />
+        <source>download_file_error_null_name</source>
+        <translation>El contenido no tiene nombre, no se puede descargar</translation>
+    </message>
+    <message>
+        <location filename="../../model/chat/message/content/ChatMessageContentModel.cpp" line="136" />
+        <source>download_file_error_unable_to_download</source>
+        <translation>No se puede descargar el fichero de %1</translation>
+    </message>
 </context>
 <context>
     <name>ChatMessageCore</name>
@@ -2315,6 +2515,36 @@ asegúrate de no compartir información sensible.</translation>
         <extracomment>%1 is writing…</extracomment>
         <translation>%1 está escribiendo…</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="281" />
+        <source>conversation_dialog_delete_chat_message_title</source>
+        <translation>¿Borrar este mensaje?</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="289" />
+        <source>conversation_dialog_delete_locally_label</source>
+        <translation>Para mí</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="301" />
+        <source>conversation_dialog_delete_for_everyone_label</source>
+        <translation>Para todos</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="312" />
+        <source>dialog_cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="390" />
+        <source>info_toast_deleted_title</source>
+        <translation>Borrado</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Chat/ChatMessagesListView.qml" line="392" />
+        <source>info_toast_deleted_message</source>
+        <translation>El mensaje se ha borrado</translation>
+    </message>
 </context>
 <context>
     <name>ChatPage</name>
@@ -2421,6 +2651,36 @@ asegúrate de no compartir información sensible.</translation>
         <extracomment>Creation de la conversation en cours …</extracomment>
         <translation>Creando la conversación…</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="52" />
+        <source>info_popup_error_title</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="54" />
+        <source>info_popup_chatroom_creation_failed</source>
+        <translation>No se ha podido crear el chat</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="48" />
+        <source>loading_popup_chatroom_creation_pending_message</source>
+        <translation>Creando el chat...</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="164" />
+        <source>chat_option_acccessibility_label</source>
+        <translation>Opciones del chat</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="191" />
+        <source>new_chat_acccessibility_label</source>
+        <translation>Chat nuevo</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Chat/ChatPage.qml" line="388" />
+        <source>group_chat_error_no_participant</source>
+        <translation>Selecciona al menos un participante</translation>
+    </message>
 </context>
 <context>
     <name>ChatSettingsLayout</name>
@@ -2442,9 +2702,39 @@ asegúrate de no compartir información sensible.</translation>
         <extracomment>"Automatically download transferred or received files in conversations"</extracomment>
         <translation>Descargar automáticamente los ficheros enviados o recibidos en las conversaciones</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="23" />
+        <source>settings_chat_notifications_title</source>
+        <translation>Notificaciones</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="57" />
+        <source>settings_chat_download_folder_title</source>
+        <translation>Carpeta de descargas</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="64" />
+        <source>settings_chat_download_folder_browse_button</source>
+        <translation>Examinar carpetas</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="80" />
+        <source>settings_chat_display_notification_content_title</source>
+        <translation>Mostrar contenido</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/ChatSettingsLayout.qml" line="82" />
+        <source>settings_chat_display_notification_content_subtitle</source>
+        <translation>Mostrar el contenido del mensaje recibido</translation>
+    </message>
 </context>
 <context>
     <name>CliModel</name>
+    <message>
+        <location filename="../../model/cli/CliModel.cpp" line="471" />
+        <source>info_popup_cli_unsupported_scheme_message</source>
+        <translation>URI no válida: `%1`. Esquema no admitido: `%2`.</translation>
+    </message>
 </context>
 <context>
     <name>ConferenceInfoCore</name>
@@ -2682,6 +2972,21 @@ asegúrate de no compartir información sensible.</translation>
         <source>contact_details_delete</source>
         <extracomment>"Supprimer"</extracomment>
         <translation>Eliminar el contacto</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Contact/ContactListItem.qml" line="155" />
+        <source>call_with_contact_name_accessible_button</source>
+        <translation>Llamar a %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Contact/ContactListItem.qml" line="173" />
+        <source>video_call_with_contact_name_accessible_button</source>
+        <translation>Videollamada a %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Contact/ContactListItem.qml" line="196" />
+        <source>message_with_contact_name_accessible_button</source>
+        <translation>Mensaje a %1</translation>
     </message>
 </context>
 <context>
@@ -3006,6 +3311,16 @@ asegúrate de no compartir información sensible.</translation>
         <source>contact_details_delete</source>
         <extracomment>"Supprimer ce contact"</extracomment>
         <translation>Eliminar el contacto</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="637" />
+        <source>contact_details_medias_and_documents_title</source>
+        <translation>Multimedia y documentos</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Contact/ContactPage.qml" line="692" />
+        <source>contact_details_documents_subtitle</source>
+        <translation>Ver documentos compartidos</translation>
     </message>
 </context>
 <context>
@@ -3342,6 +3657,36 @@ asegúrate de no compartir información sensible.</translation>
         <source>settings_debug_share_logs_error</source>
         <extracomment>"Le téléversement des traces a échoué. Vous pouvez partager les fichiers de trace directement depuis le répertoire suivant : %1"</extracomment>
         <translation>No se han podido subir las trazas. Puedes compartir los ficheros directamente desde esta carpeta: %1</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/DebugSettingsLayout.qml" line="134" />
+        <source>copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/DebugSettingsLayout.qml" line="136" />
+        <source>settings_debug_app_version_copied_message</source>
+        <translation>La versión de la app se ha copiado al portapapeles</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/DebugSettingsLayout.qml" line="142" />
+        <source>settings_debug_copy_tooltip</source>
+        <translation>Copiar el texto</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/DebugSettingsLayout.qml" line="160" />
+        <source>settings_debug_sdk_version_copied_message</source>
+        <translation>La versión del SDK se ha copiado al portapapeles</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/DebugSettingsLayout.qml" line="176" />
+        <source>settings_debug_qt_version_title</source>
+        <translation>Versión de Qt</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/DebugSettingsLayout.qml" line="184" />
+        <source>settings_debug_qt_version_copied_message</source>
+        <translation>La versión de Qt se ha copiado al portapapeles</translation>
     </message>
 </context>
 <context>
@@ -3691,6 +4036,11 @@ Caducidad: %1</translation>
         <source>help_troubleshooting_title</source>
         <extracomment>"Dépannage"</extracomment>
         <translation>Resolución de problemas</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Help/HelpPage.qml" line="109" />
+        <source>help_check_for_update_button_label</source>
+        <translation>Buscar actualizaciones</translation>
     </message>
 </context>
 <context>
@@ -4152,6 +4502,31 @@ Caducidad: %1</translation>
         <extracomment>"Ajouter un compte"</extracomment>
         <translation>Añadir una cuenta</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="79" />
+        <source>contact_editor_popup_abort_confirmation_title</source>
+        <translation>Cambios sin guardar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="81" />
+        <source>contact_editor_popup_abort_confirmation_message</source>
+        <translation>Tienes cambios sin guardar. Si sales de esta página se perderán. ¿Quieres guardarlos antes de continuar?</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="94" />
+        <source>contact_editor_dialog_abort_confirmation_do_not_save</source>
+        <translation>No guardar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="96" />
+        <source>contact_editor_dialog_abort_confirmation_save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Main/MainLayout.qml" line="342" />
+        <source>searchbar_suggestions_accessible_name</source>
+        <translation>Sugerencias de búsqueda</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -4226,6 +4601,16 @@ Caducidad: %1</translation>
         <extracomment>"Erreur dans le code de validation"</extracomment>
         <translation>El código de validación no es correcto</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Window/Main/MainWindow.qml" line="242" />
+        <source>oidc_connection_waiting_message</source>
+        <translation>Conectando con el inicio de sesión único en la página web...</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Window/Main/MainWindow.qml" line="255" />
+        <source>cancel</source>
+        <translation>Cancelar</translation>
+    </message>
 </context>
 <context>
     <name>ManageParticipants</name>
@@ -4233,6 +4618,26 @@ Caducidad: %1</translation>
         <location filename="../../view/Page/Layout/Chat/ManageParticipants.qml" line="44" />
         <source>group_infos_manage_participants</source>
         <translation>Participantes</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Chat/ManageParticipants.qml" line="30" />
+        <source>info_popup_error_title</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Chat/ManageParticipants.qml" line="32" />
+        <source>info_popup_manage_participant_error_message</source>
+        <translation>Error al cambiar los participantes</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Chat/ManageParticipants.qml" line="35" />
+        <source>manage_participant_waiting_popup</source>
+        <translation>Actualizando participantes...</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Chat/ManageParticipants.qml" line="72" />
+        <source>apply_button_text</source>
+        <translation>Aplicar</translation>
     </message>
 </context>
 <context>
@@ -4272,6 +4677,26 @@ Caducidad: %1</translation>
         <source>meeting_schedule_send_invitations_title</source>
         <extracomment>"Envoyer une invitation aux participants"</extracomment>
         <translation>Enviar una invitación a los participantes</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Meeting/MeetingForm.qml" line="126" />
+        <source>day_accessible_name</source>
+        <translation>Día</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Meeting/MeetingForm.qml" line="155" />
+        <source>start_time_accessible_name</source>
+        <translation>Hora de inicio</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Meeting/MeetingForm.qml" line="170" />
+        <source>end_time_accessible_name</source>
+        <translation>Hora de fin</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Meeting/MeetingForm.qml" line="212" />
+        <source>timezone_accessible_name</source>
+        <translation>Zona horaria</translation>
     </message>
 </context>
 <context>
@@ -4501,6 +4926,16 @@ Caducidad: %1</translation>
         <extracomment>"Rejoindre la réunion"</extracomment>
         <translation>Unirse a la reunión</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="188" />
+        <source>new_meeting_acccessibility_label</source>
+        <translation>Reunión nueva</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Meeting/MeetingPage.qml" line="694" />
+        <source>export_conference_info_ics_tooltip</source>
+        <translation>Exportar a ICS</translation>
+    </message>
 </context>
 <context>
     <name>MeetingsSettingsLayout</name>
@@ -4521,6 +4956,16 @@ Caducidad: %1</translation>
         <source>settings_meetings_default_layout_subtitle</source>
         <extracomment>"Le mode d’affichage des participants en réunions"</extracomment>
         <translation>Cómo se muestran los participantes en las reuniones</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/MeetingsSettingsLayout.qml" line="63" />
+        <source>settings_meetings_show_past_meetings_title</source>
+        <translation>Mostrar reuniones pasadas</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Layout/Settings/MeetingsSettingsLayout.qml" line="65" />
+        <source>settings_meetings_show_past_meetings_subtitle</source>
+        <translation>Mostrar las reuniones pasadas en la lista de reuniones</translation>
     </message>
 </context>
 <context>
@@ -4651,6 +5096,35 @@ Caducidad: %1</translation>
     </message>
 </context>
 <context>
+    <name>NotificationBackend</name>
+    <!-- Gastecom (10/12/2026): faltaba este bloque y la notificacion de llamada de Windows salia en ingles -->
+    <message>
+        <location filename="../../core/notifier/WindowsNotificationBackend.cpp" />
+        <source>incoming_call</source>
+        <translation>Llamada entrante</translation>
+    </message>
+    <message>
+        <location filename="../../core/notifier/WindowsNotificationBackend.cpp" />
+        <source>accept_button</source>
+        <translation>Aceptar</translation>
+    </message>
+    <message>
+        <location filename="../../core/notifier/WindowsNotificationBackend.cpp" />
+        <source>decline_button</source>
+        <translation>Rechazar</translation>
+    </message>
+    <message>
+        <location filename="../../core/notifier/WindowsNotificationBackend.cpp" />
+        <source>info_popup_error_title</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../../core/notifier/WindowsNotificationBackend.cpp" />
+        <source>info_popup_error_creating_notification</source>
+        <translation>Error al crear la notificación</translation>
+    </message>
+</context>
+<context>
     <name>NotificationReceivedCall</name>
     <message>
         <location filename="../../view/Control/Popup/Notification/NotificationReceivedCall.qml" line="94" />
@@ -4673,6 +5147,11 @@ Caducidad: %1</translation>
 </context>
 <context>
     <name>Notifier</name>
+    <message>
+        <location filename="../../core/notifier/Notifier.cpp" />
+        <source>new_chat_room_message</source>
+        <translation>Mensaje nuevo recibido</translation>
+    </message>
     <message>
         <location filename="../../core/notifier/Notifier.cpp" line="310" />
         <source>new_call_alert_accessible_name</source>
@@ -4816,6 +5295,11 @@ Caducidad: %1</translation>
         <source>oidc_authentication_no_token_found_in_config_error</source>
         <extracomment>No token endpoint found in OpenID configuration</extracomment>
         <translation>No se ha encontrado el punto de token en la configuración de OpenID</translation>
+    </message>
+    <message>
+        <location filename="../../model/auth/OIDCModel.cpp" line="319" />
+        <source>oidc_authentication_empty_reply_error</source>
+        <translation>La respuesta OIDC está vacía</translation>
     </message>
 </context>
 <context>
@@ -5025,6 +5509,11 @@ Caducidad: %1</translation>
         <extracomment>"Audio uniquement"</extracomment>
         <translation>Solo audio</translation>
     </message>
+    <message>
+        <location filename="../../tool/LinphoneEnums.cpp" line="126" />
+        <source>message_state_idle</source>
+        <translation>inactivo</translation>
+    </message>
 </context>
 <context>
     <name>RegisterCheckingPage</name>
@@ -5202,6 +5691,21 @@ Caducidad: %1</translation>
         <extracomment>"Veuillez entrer un email"</extracomment>
         <translation>Escribe un correo electrónico</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="21" />
+        <source>phone_number_validation_not_available_title</source>
+        <translation>Validación por teléfono no disponible</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="23" />
+        <source>phone_number_validation_not_available_text</source>
+        <translation>La validación por número de teléfono no está disponible; usa el alta con correo electrónico</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Register/RegisterPage.qml" line="25" />
+        <source>register_with_email_button</source>
+        <translation>Registrarse con un correo</translation>
+    </message>
 </context>
 <context>
     <name>SIPLoginPage</name>
@@ -5350,6 +5854,11 @@ Para activarlas en un proyecto comercial, ponte en contacto con Gastecom.</trans
         <extracomment>"Authentication ID (if different)"</extracomment>
         <translation>ID de autenticación (si es distinto)</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Form/Login/SIPLoginPage.qml" line="224" />
+        <source>sip_address_domain_tooltip</source>
+        <translation>Dominio de la identidad SIP (p. ej.: sip.ejemplo.com)</translation>
+    </message>
 </context>
 <context>
     <name>ScreencastSettings</name>
@@ -5403,6 +5912,11 @@ Para activarlas en un proyecto comercial, ponte en contacto con Gastecom.</trans
         <source>clear_text_input_acccessibility_label</source>
         <extracomment>"Clear text input"</extracomment>
         <translation>Borrar el texto</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Input/SearchBar.qml" line="79" />
+        <source>search_bar_accessible_name</source>
+        <translation>Barra de búsqueda: %1</translation>
     </message>
 </context>
 <context>
@@ -5502,6 +6016,11 @@ Para activarlas en un proyecto comercial, ponte en contacto con Gastecom.</trans
         <extracomment>Conversations</extracomment>
         <translation>Conversaciones</translation>
     </message>
+    <message>
+        <location filename="../../view/Page/Form/Chat/SelectedChatView.qml" line="493" />
+        <source>conversation_editing_message_title</source>
+        <translation>Editando mensaje</translation>
+    </message>
 </context>
 <context>
     <name>SettingsMenuItem</name>
@@ -5592,6 +6111,11 @@ Para activarlas en un proyecto comercial, ponte en contacto con Gastecom.</trans
         <extracomment>Hide %1</extracomment>
         <translation>Ocultar %1</translation>
     </message>
+    <message>
+        <location filename="../../view/Control/Input/TextField.qml" line="230" />
+        <source>textfield_custom_button_accessible_name</source>
+        <translation>Botón %1 en %2</translation>
+    </message>
 </context>
 <context>
     <name>ToolModel</name>
@@ -5641,6 +6165,21 @@ Para activarlas en un proyecto comercial, ponte en contacto con Gastecom.</trans
         <location filename="../../model/tool/ToolModel.cpp" line="527" />
         <source>conference_invitation_updated</source>
         <translation>Modificación de la reunión</translation>
+    </message>
+    <message>
+        <location filename="../../model/tool/ToolModel.cpp" line="696" />
+        <source>Dummy subject</source>
+        <translation>Asunto de prueba</translation>
+    </message>
+    <message>
+        <location filename="../../model/tool/ToolModel.cpp" line="599" />
+        <source>conversation_message_content_deleted_label</source>
+        <translation>&lt;i&gt;Este mensaje se ha borrado&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../model/tool/ToolModel.cpp" line="598" />
+        <source>conversation_message_content_deleted_by_us_label</source>
+        <translation>&lt;i&gt;Has borrado este mensaje&lt;/i&gt;</translation>
     </message>
 </context>
 <context>
@@ -5850,6 +6389,21 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <source>info_popup_send_voice_message_sending_error_message</source>
         <extracomment>Failed to create message from record</extracomment>
         <translation>No se ha podido crear el mensaje a partir de la grabación</translation>
+    </message>
+    <message>
+        <location filename="../../tool/Utils.cpp" line="2271" />
+        <source>chat_message_edit_error</source>
+        <translation>No se puede modificar un mensaje no válido</translation>
+    </message>
+    <message>
+        <location filename="../../tool/Utils.cpp" line="2277" />
+        <source>info_popup_edited_message_error</source>
+        <translation>No se ha podido enviar el mensaje editado: %1</translation>
+    </message>
+    <message>
+        <location filename="../../tool/Utils.cpp" line="2304" />
+        <source>info_popup_send_edited_message_error_message</source>
+        <translation>No se ha podido crear el mensaje editado</translation>
     </message>
 </context>
 <context>
@@ -7233,6 +7787,301 @@ Failed to create 1-1 conversation with %1 !</extracomment>
         <location filename="../../view/Control/Tool/Helper/utils.js" line="804" />
         <source>okButton</source>
         <translation>Aceptar</translation>
+    </message>
+</context>
+<context>
+    <name>AbstractSettingsMenu</name>
+    <message>
+        <location filename="../../view/Page/Form/Settings/AbstractSettingsMenu.qml" line="52" />
+        <source>back_previous_menu_accessible_name</source>
+        <translation>Volver al menú anterior</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Settings/AbstractSettingsMenu.qml" line="76" />
+        <source>settings_page_selection_accessible_name</source>
+        <translation>Selección de página de ajustes</translation>
+    </message>
+</context>
+<context>
+    <name>ComboBox</name>
+    <message>
+        <location filename="../../view/Control/Button/ComboBox.qml" line="48" />
+        <source>combobox_with_value_accessible_name</source>
+        <translation>%1 valor actual %2</translation>
+    </message>
+</context>
+<context>
+    <name>ContactSharedFiles</name>
+    <message>
+        <location filename="../../view/Page/Form/Contact/ContactSharedFiles.qml" line="22" />
+        <source>contact_shared_medias_title</source>
+        <translation>Multimedia compartida</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Contact/ContactSharedFiles.qml" line="24" />
+        <source>contact_shared_documents_title</source>
+        <translation>Documentos compartidos</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Form/Contact/ContactSharedFiles.qml" line="45" />
+        <source>close_accessible_name</source>
+        <translation>Cerrar %1</translation>
+    </message>
+</context>
+<context>
+    <name>CoreModel</name>
+    <message>
+        <location filename="../../model/core/CoreModel.cpp" line="250" />
+        <source>fetching_config_empty_path_failure_error_message</source>
+        <translation>No se ha podido obtener la ruta del fichero de configuración</translation>
+    </message>
+</context>
+<context>
+    <name>EventLogProxy</name>
+    <message>
+        <location filename="../../core/chat/message/EventLogProxy.cpp" line="65" />
+        <source>info_popup_error_title</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../../core/chat/message/EventLogProxy.cpp" line="67" />
+        <source>info_popup_reply_message_not_found_error</source>
+        <translation>No se encuentra el mensaje original. Puede que se haya borrado</translation>
+    </message>
+</context>
+<context>
+    <name>NumericPad</name>
+    <message>
+        <location filename="../../view/Control/Input/NumericPad.qml" line="177" />
+        <source>numpad_longpress_accessible_name</source>
+        <translation>%1 pulsación larga %2</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Input/NumericPad.qml" line="223" />
+        <source>call_accessible_name</source>
+        <translation>Llamar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Input/NumericPad.qml" line="245" />
+        <source>erase_accessible_name</source>
+        <translation>Borrar</translation>
+    </message>
+</context>
+<context>
+    <name>NumericPadPopup</name>
+    <message>
+        <location filename="../../view/Control/Popup/NumericPadPopup.qml" line="60" />
+        <source>numeric_pad_accessible_name</source>
+        <translation>Teclado numérico</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Popup/NumericPadPopup.qml" line="71" />
+        <source>close_numeric_pad_accessible_name</source>
+        <translation>Cerrar el teclado numérico</translation>
+    </message>
+</context>
+<context>
+    <name>RecordListView</name>
+    <message>
+        <location filename="../../view/Control/Display/Record/RecordListView.qml" line="265" />
+        <source>meeting_info_cancelled</source>
+        <translation>Reunión cancelada</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/Record/RecordListView.qml" line="289" />
+        <source>meetings_list_no_meeting_for_today</source>
+        <translation>No hay reuniones hoy</translation>
+    </message>
+</context>
+<context>
+    <name>RecordPage</name>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="18" />
+        <source>record_list_empty</source>
+        <translation>No hay grabaciones</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="62" />
+        <source>record_list_title</source>
+        <translation>Grabaciones</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="76" />
+        <source>meetings_search_hint</source>
+        <translation>Buscar reunión</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="96" />
+        <source>list_filter_no_result_found</source>
+        <translation>No hay resultados…</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="98" />
+        <source>meetings_empty_list</source>
+        <translation>No hay reuniones</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="168" />
+        <source>meeting_schedule_title</source>
+        <translation>Reunión nueva</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="179" />
+        <source>create</source>
+        <translation>Crear</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="186" />
+        <source>information_popup_error_title</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="188" />
+        <source>meeting_schedule_mandatory_field_not_filled_toast</source>
+        <translation>Escribe un título y selecciona al menos un participante</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="192" />
+        <source>meeting_schedule_duration_error_toast</source>
+        <translation>El final de la reunión debe ser posterior al inicio</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="196" />
+        <source>meeting_schedule_creation_in_progress</source>
+        <translation>Creando…</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="231" />
+        <source>meeting_info_created_toast</source>
+        <translation>Reunión creada</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="243" />
+        <source>meeting_failed_to_schedule_toast</source>
+        <translation>No se ha podido crear la reunión</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="335" />
+        <source>save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="385" />
+        <source>saved</source>
+        <translation>Guardado</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="387" />
+        <source>meeting_info_updated_toast</source>
+        <translation>Reunión actualizada</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="392" />
+        <source>meeting_schedule_edit_in_progress</source>
+        <translation>Actualizando la reunión…</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="396" />
+        <source>meeting_failed_to_edit_toast</source>
+        <translation>No se ha podido actualizar la reunión</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="440" />
+        <source>meeting_schedule_add_participants_title</source>
+        <translation>Añadir participantes</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="454" />
+        <source>meeting_schedule_add_participants_apply</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="464" />
+        <source>group_call_participant_selected</source>
+        <translation>
+            <numerusform>%1 participante seleccionado</numerusform>
+            <numerusform>%1 participantes seleccionados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="552" />
+        <source>meeting_info_delete</source>
+        <translation>Borrar reunión</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="623" />
+        <source>meeting_address_copied_to_clipboard_toast</source>
+        <translation>URI de la reunión copiada</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="659" />
+        <source>meeting_schedule_timezone_title</source>
+        <translation>Zona horaria</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="761" />
+        <source>meeting_info_organizer_label</source>
+        <translation>Organizador</translation>
+    </message>
+    <message>
+        <location filename="../../view/Page/Main/Record/RecordPage.qml" line="780" />
+        <source>meeting_info_join_title</source>
+        <translation>Unirse a la reunión</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsCore</name>
+    <message>
+        <location filename="../../core/setting/SettingsCore.cpp" line="453" />
+        <source>info_popup_error_title</source>
+        <translation>Error</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsModel</name>
+    <message>
+        <location filename="../../model/setting/SettingsModel.cpp" line="371" />
+        <source>set_capture_device_error</source>
+        <translation>No se puede elegir la cámara. El ID no corresponde a ningún dispositivo: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SoundPlayerModel</name>
+    <message>
+        <location filename="../../model/sound-player/SoundPlayerModel.cpp" line="65" />
+        <source>sound_player_pause_error</source>
+        <translation>No se puede pausar</translation>
+    </message>
+    <message>
+        <location filename="../../model/sound-player/SoundPlayerModel.cpp" line="87" />
+        <source>sound_player_open_error</source>
+        <translation>No se puede abrir: `%1`</translation>
+    </message>
+    <message>
+        <location filename="../../model/sound-player/SoundPlayerModel.cpp" line="92" />
+        <source>sound_player_play_error</source>
+        <translation>No se puede reproducir %1</translation>
+    </message>
+</context>
+<context>
+    <name>UnreadNotification</name>
+    <message>
+        <location filename="../../view/Control/Display/UnreadNotification.qml" line="19" />
+        <source>unread</source>
+        <translation>Sin leer</translation>
+    </message>
+    <message>
+        <location filename="../../view/Control/Display/UnreadNotification.qml" line="21" />
+        <source>unread_notification_accessible_name</source>
+        <translation>Notificaciones sin leer: %1</translation>
+    </message>
+</context>
+<context>
+    <name>Voicemail</name>
+    <message>
+        <location filename="../../view/Control/Display/Contact/Voicemail.qml" line="30" />
+        <source>voicemail_accessible_name</source>
+        <translation>Buzón de voz</translation>
     </message>
 </context>
 </TS>

@@ -1,0 +1,11 @@
+Identidad de "Gastecom Softphone" en Microsoft Store (Partner Center, reservado el 10/12/2026)
+Store ID:                 9PBSZ0MH55MZ
+Package/Identity/Name:    Gastecom.GastecomSoftphone
+Package/Identity/Publisher: CN=B3009A8F-D497-4352-B8F4-06E8527E4661
+PublisherDisplayName:     Gastecom
+Package Family Name:      Gastecom.GastecomSoftphone_9p8tfhchxx3q4
+URL Tienda:               https://apps.microsoft.com/detail/9PBSZ0MH55MZ
+Ojo: la reserva caduca si no se envia la app antes de 3 meses (10/03/2027).
+
+Generar el paquete para la Tienda (sin firmar; lo firma Microsoft):
+  python empaquetar-msix.py --store Gastecom.GastecomSoftphone "CN=B3009A8F-D497-4352-B8F4-06E8527E4661" Gastecom

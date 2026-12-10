@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Gastecom Softphone para la Microsoft Store (MSIX). 09/12/2026.
+
+  Lo rellena empaquetar-msix.py: @NAME@, @PUBLISHER@, @PUBLISHER_DISPLAY@, @VERSION@.
+  - Pruebas en local: Publisher = sujeto EXACTO del certificado propio
+    ("CN=Gastecom, O=Gastecom, C=ES") y se firma con linphone.pfx.
+  - Para la Store: Name y Publisher son los que da Partner Center al reservar
+    el nombre (Producto > Identidad del producto). La Store vuelve a firmar el
+    paquete con su certificado: no hay que comprar ninguno.
+
+  Lo que el instalador .exe (NSIS) hacia en el registro y aqui va declarado:
+  - Enlaces sip:/sips:/tel:/callto:/gastecom-softphone-config: -> windows.protocol.
+    Windows lanza el .exe con la URI como argumento, igual que el "%1" del NSIS.
+  - Arranque con Windows -> windows.startupTask. La clave HKCU\...\Run que
+    escribe la app no tiene efecto en una app empaquetada.
+  - El certificado de confianza que instalaba el NSIS NO hace falta.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <Identity Name="@NAME@" Publisher="@PUBLISHER@" Version="@VERSION@" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Gastecom Softphone</DisplayName>
+    <PublisherDisplayName>@PUBLISHER_DISPLAY@</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <!-- Windows 10 1809 en adelante (lo minimo que admite Qt 6.8). -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="es-ES" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="GastecomSoftphone" Executable="bin\gastecom-softphone.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Gastecom Softphone"
+        Description="Softphone de Gastecom: llamadas y videollamadas con tu extension de empresa."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="sip"><uap:DisplayName>Llamada SIP</uap:DisplayName></uap:Protocol>
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="sips"><uap:DisplayName>Llamada SIP segura</uap:DisplayName></uap:Protocol>
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="tel"><uap:DisplayName>Llamada telefonica</uap:DisplayName></uap:Protocol>
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="callto"><uap:DisplayName>Llamada</uap:DisplayName></uap:Protocol>
+        </uap:Extension>
+        <!-- Boton "Abrir en Softphone PC" del portal de aprovisionamiento. -->
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="gastecom-softphone-config"><uap:DisplayName>Configuracion de Gastecom Softphone</uap:DisplayName></uap:Protocol>
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="gastecom-softphone-sip"><uap:DisplayName>Llamada SIP</uap:DisplayName></uap:Protocol>
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="gastecom-softphone-sips"><uap:DisplayName>Llamada SIP segura</uap:DisplayName></uap:Protocol>
+        </uap:Extension>
+        <!-- Arranque con Windows: el usuario lo apaga en Configuracion > Aplicaciones > Inicio. -->
+        <desktop:Extension Category="windows.startupTask">
+          <desktop:StartupTask TaskId="GastecomSoftphoneInicio" Enabled="true" DisplayName="Gastecom Softphone" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <Capability Name="internetClientServer" />
+    <Capability Name="privateNetworkClientServer" />
+    <rescap:Capability Name="runFullTrust" />
+    <DeviceCapability Name="microphone" />
+    <DeviceCapability Name="webcam" />
+  </Capabilities>
+</Package>

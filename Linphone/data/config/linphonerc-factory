@@ -66,6 +66,10 @@ hide_sip_addresses=1
 auto_resize_preview_to_keep_ratio=1
 max_conference_size=vga
 other_display_mode=Hybrid
+# Gastecom (10/12/2026): filtro de video de Qt. Sin esto, si la cuenta llega por aprovisionamiento
+# remoto (no por el asistente, que es quien lo pone), el SDK usa MSOGL: abre su propia ventana "Video"
+# en blanco y la app se cierra en Qt6Quick (QQuickFramebufferObject::updatePaintNode) al pasar a video.
+displaytype=MSQOGL
 
 [proxy_default_values]
 # El tecnico crea el perfil en el portal de provisioning y entrega usuario y
